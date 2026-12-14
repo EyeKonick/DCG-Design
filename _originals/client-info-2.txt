@@ -1,0 +1,36 @@
+Added 2026-12-15 from the second batch the owner sent (Google Drive exports in D:\AI Agency\Clients Files\).
+New files are in: docs\ (3 brand/pricing/portfolio PDFs + .docx), website-ideas\ (the client's own website drafts), projects\ (4 project photo folders).
+The first client-info.txt is unchanged; these facts add to it.
+
+Studio name: DCG Design Studio (all docs)
+Principal designer: IDr. Danes C. Ganancial, PIID | Licensed Interior Designer (from docs\..._Brand_Positioning_Guide_UPDATED (1).pdf)
+  also "PRINCIPAL DESIGNER & CEO" (from website-ideas\dcg-luxury-website 3\index.html)
+Primary brand line (tagline): Thoughtfully Designed. Distinctively Yours. Timeless by Nature. (guide)
+Supporting expression: Bespoke Interiors. Thoughtful Spaces. Timeless Living. (guide)
+Homepage introduction (recommended by the guide, word for word):
+  "A design-led interior design studio creating thoughtful, bespoke, and timeless spaces shaped around the people who inhabit them. From initial consultation and design development to customized furnishings and project implementation, DCG Design Studio brings together creativity, professional expertise, and purposeful design."
+Approach line: Design shaped around people, purpose, and place. (Service Portfolio p.2)
+Values: Authenticity / Thoughtfulness / Timelessness, with their text (Service Portfolio p.12)
+
+Phone & WhatsApp: +63 939 162 0811 (website-ideas, dcg-luxury-website 3)
+Email: idrdanes11@gmail.com (website-ideas)
+Facebook: https://www.facebook.com/dcgdesignstudio (website-ideas)
+Messenger: https://m.me/dcgdesignstudio (website-ideas)
+WhatsApp: https://wa.me/639391620811 (website-ideas)
+Studio address: Blk. 4 Lot 3–4 Banaba Road, St. Niño Subd., Cagbang, Oton, Iloilo 5020 (website-ideas)
+Service areas: Iloilo City · Oton · Bacolod City · Cebu City · Metro Manila (website-ideas)
+Studio hours: Monday – Saturday · 9:00 AM – 5:00 PM PHT (website-ideas)
+Credentials: RA 10350 Licensed Interior Design Practice · PIID Professional Community · 10+ Years of Design Practice (website-ideas)
+Existing site mentioned: https://dcg-design-studio.vercel.app (website-ideas README)
+
+Services: 10 services in 5 categories, exact names and pricing lines in docs\DCG_Design_Studio_Pricing_and_Service_Packages.pdf and the guide section 5-6.
+Prices: no fixed rates. "Do not publish invented fixed rates" (guide section 6). Quotation-based only.
+Process (website-ideas): 01 Discover, 02 Develop, 03 Coordinate, 04 Realise, with one line each.
+Calls to action (guide): "Start a Project", "Request a Consultation / Quotation"; secondary "Explore Our Services", "View Selected Projects".
+
+Projects with photos:
+  - The Palladium Condo (2024-2025), Iloilo City (location from website-ideas): 173 photos, completed, professional photography.
+  - Life's a Peachy - One Spatial Condominium (2023): 10 photos incl. a material mood board. (folder name "Life_s a Peachy")
+  - Sage Cool Breeze (2021) - Jalique Residence Savannah Trails: 54 photos incl. before/after composites.
+  - Scandinavian Home - Tingson Residence Gustillo Lapaz (2025-2026): 37 images, all 3D renders (concept, label as visualization).
+Projects with empty folders (owner said skip for now): Anchored Horizon - Cabarles Residence Balabag Sta. Barbara (2026-2027); Beach House - Bernilds Residence Trapiche Oton (2026-2027); Nonaillada Residence - Emerald Estate (2022).

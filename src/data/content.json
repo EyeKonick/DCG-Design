@@ -1,0 +1,209 @@
+{
+  "hero": {
+    "label": "Licensed Interior Design · Iloilo",
+    "lines": ["Thoughtfully Designed.", "<em>Distinctively</em> Yours.", "Timeless by Nature."],
+    "intro": "A design-led interior design studio creating thoughtful, bespoke, and timeless spaces shaped around the people who inhabit them. From initial consultation and design development to customized furnishings and project implementation, DCG Design Studio brings together creativity, professional expertise, and purposeful design.",
+    "photo": "palladium/dcg-197",
+    "photoAlt": "Black-panelled bedroom with thin gold mouldings, crystal wall sconces and mustard velvet drapes at The Palladium Condo",
+    "caption": "The Palladium Condo · Iloilo City",
+    "credentials": ["RA 10350 Licensed Interior Design Practice", "PIID Professional Community", "10+ Years of Design Practice"]
+  },
+  "studio": {
+    "statement": "Design shaped around people, purpose, and place.",
+    "body": [
+      "At DCG Design Studio, we believe exceptional interiors go beyond aesthetics. They are thoughtfully conceived environments that reflect the personality, aspirations, lifestyle, and everyday experiences of the people who inhabit them.",
+      "Our practice brings together design thinking, technical expertise, creative visualization, material exploration, bespoke craftsmanship, and project coordination to create spaces that are visually compelling, meaningful, functional, and enduring."
+    ],
+    "photo": "palladium/dcg-121",
+    "photoAlt": "Gold double-ring chandelier under a lit cove ceiling",
+    "stats": [
+      { "value": "10", "count": 10, "unit": "+", "label": "Years of design practice" },
+      { "value": "10", "count": 10, "unit": "", "label": "Services in five categories" },
+      { "value": "5", "count": 5, "unit": "", "label": "Service areas, Iloilo to Metro Manila" }
+    ]
+  },
+  "signature": [
+    {
+      "tag": "Flagship",
+      "name": "DCG Full Interior Design Service",
+      "line": "From Vision to a Fully Developed Design.",
+      "text": "Our comprehensive design service, covering design conceptualization, space planning, technical drawings, material specifications, 3D visualization, and design development.",
+      "scope": ["Client briefing and project programming.", "Space planning and functional zoning.", "2D floor plans, elevations, and sections.", "Finish and material specifications.", "3D modeling and interior visualizations.", "Technical documentation for implementation."],
+      "photo": "palladium/dcg-91",
+      "alt": "Living room with taupe leather sofas, mirrored wall and city view at The Palladium Condo"
+    },
+    {
+      "tag": "Brand differentiator",
+      "name": "DCG Bespoke Furniture & Custom Millwork",
+      "line": "Designed with Intention. Made with Distinction.",
+      "text": "Made-to-order furniture, modular kitchens, wardrobes, cabinetry, and custom-built interior elements designed around your space and lifestyle.",
+      "scope": ["Custom furniture design and detailing.", "Modular kitchen planning and layout development.", "Wardrobes and walk-in closets.", "Architectural wall panels and decorative millwork.", "Coordination with vetted local furniture fabricators."],
+      "photo": "palladium/dcg-81",
+      "alt": "Black flat-panel kitchen cabinets with brass edge trim, granite counter and white subway tile"
+    },
+    {
+      "tag": "Integrated delivery",
+      "name": "DCG Design & Build",
+      "line": "One Coordinated Vision. From Design to Reality.",
+      "text": "An integrated design and implementation service for selected residential and commercial projects.",
+      "scope": ["Space planning and interior design development.", "Project costing and budget preparation.", "Construction and renovation coordination.", "Custom furniture and millwork fabrication.", "Project completion assessment and turnover."],
+      "photo": "peachy/luxury-dining-bar-with-golden-tableware",
+      "alt": "Dining nook with wood-slat ceiling, wine display shelves, glass table and orange banquette"
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "DCG 3D Visualization",
+      "line": "See the Possibilities Before They Become Reality.",
+      "text": "For clients who want to visualize their proposed interiors through realistic 3D perspectives before implementation.",
+      "photo": "scandinavian/sunlit-modern-home-retreat",
+      "alt": "3D visualization of a sunlit wood-lined living area with garden view",
+      "note": "3D Visualization · Scandinavian Home"
+    },
+    {
+      "name": "DCG FF&E",
+      "line": "Furniture, Furnishings & Equipment Selection.",
+      "text": "Professional assistance with furniture, furnishings, equipment, lighting, materials, finishes, and product selection.",
+      "photo": "palladium/dcg-206",
+      "alt": "Fluted glass wall sconce glowing on a black panel framed in gold",
+      "note": "The Palladium Condo"
+    },
+    {
+      "name": "Project & Site Coordination",
+      "line": "Protecting the Design Vision Through Implementation.",
+      "text": "Design-related coordination and implementation support to help maintain the integrity of the approved design throughout the project.",
+      "photo": "palladium/dcg-3-1",
+      "alt": "Two women reviewing project documents at a round dining table",
+      "note": "Design review on site"
+    }
+  ],
+  "projects": [
+    {
+      "name": "The Palladium Condo",
+      "type": "Condominium",
+      "years": "2024–2025",
+      "place": "Iloilo City",
+      "status": "Completed",
+      "text": "Black and gold bedroom panels, mirrored living walls, a bespoke kitchen with brass trim and a dining room under a gold ring chandelier.",
+      "cover": "palladium/dcg-89",
+      "alt": "Dining room with round walnut table, leather chairs and round mirror at The Palladium Condo",
+      "gallery": ["palladium/dcg-89", "palladium/dcg-91", "palladium/dcg-179", "palladium/dcg-197", "palladium/dcg-81", "palladium/dcg-201", "palladium/dcg-133", "palladium/dcg-19"]
+    },
+    {
+      "name": "Life's a Peachy",
+      "type": "One Spatial Condominium",
+      "years": "2023",
+      "place": "Condominium",
+      "status": "Completed",
+      "text": "Warm wood slats, peach and orange upholstery and a wine bar turned dining nook, in a compact unit.",
+      "cover": "peachy/modern-living-space-with-blank-tv",
+      "alt": "Compact living space with wood slats, white marble floor and kitchen bar stools",
+      "gallery": ["peachy/modern-living-space-with-blank-tv", "peachy/luxury-dining-bar-with-golden-tableware", "peachy/warm-peach-bedroom-with-window-light", "peachy/warm-wood-and-white-kitchen-bar", "peachy/warm-contemporary-dining-interior", "peachy/modern-warm-toned-marble-bathroom"]
+    },
+    {
+      "name": "Sage Cool Breeze",
+      "type": "Jalique Residence · Savannah Trails",
+      "years": "2021",
+      "place": "Residence",
+      "status": "Completed",
+      "text": "A mint and sage home with garden light, gold accents and a kitchen and staircase transformed from the original builder finish.",
+      "cover": "sage/living-room-11-mint-green-retreat",
+      "alt": "Mint green living room with charcoal leather sofas, yellow cushions and teal table runner",
+      "gallery": ["sage/living-room-11-mint-green-retreat", "sage/dining-room-2-elegant-green-with-floral-centrepiece", "sage/living-room-9-greenery-and-gold-in-a-modern", "sage/patio-1-sunlit-courtyard-behind-golden-curtains", "sage/kitchen-6-warm-sage-galley-kitchen-with-garden-views", "sage/stairs-1-mint-green-with-wooden-details"]
+    },
+    {
+      "name": "Scandinavian Home",
+      "type": "Tingson Residence · Gustillo Lapaz",
+      "years": "2025–2026",
+      "place": "Residence",
+      "status": "3D Visualization",
+      "text": "Light oak, linen and built-in window seats in a calm Scandinavian-Japanese home, shown here as the approved 3D design.",
+      "cover": "scandinavian/warm-minimalist-living-room-retreat",
+      "alt": "3D visualization of a warm minimalist living room with oak walls and a linen sectional",
+      "gallery": ["scandinavian/warm-minimalist-living-room-retreat", "scandinavian/warm-modern-living-room-retreat-1", "scandinavian/warm-modern-bedroom-retreat-1", "scandinavian/sunlit-scandinavian-japanese-reading-nook", "scandinavian/modern-spa-bathroom-with-rain-shower", "scandinavian/blue-bedroom-2nd-floor-2-cosy-twin-bedroom-with-good-vibes"]
+    }
+  ],
+  "transformations": [
+    { "photo": "sage/stairs-4-staircase-transformation-by-dcg-design-studio", "alt": "Staircase before and after: dark wood and black rails turned into mint walls, warm wood treads and white rails", "title": "Staircase", "note": "Sage Cool Breeze · Before and after" },
+    { "photo": "sage/mint-kitchen-makeover-before-and-after", "alt": "Kitchen before and after: cluttered dark shelves turned into mint cabinets with open shelving", "title": "Kitchen", "note": "Sage Cool Breeze · Before and after" }
+  ],
+  "materials": {
+    "board": "peachy/architectural-material-mood-board",
+    "boardAlt": "Material mood board with wood-grain wall cladding, stone, marble and peach finish samples",
+    "details": [
+      { "photo": "palladium/dcg-214", "alt": "Book-matched wood wardrobe doors with long black handles" },
+      { "photo": "palladium/dcg-201", "alt": "Twin stone vessel sinks on a black marble vanity with warm marble walls" },
+      { "photo": "palladium/dcg-144", "alt": "Fluted black coffee table with a gold leaf tray" }
+    ]
+  },
+  "values": {
+    "photo": "palladium/dcg-179",
+    "alt": "Bedroom with black walls, gold picture-frame moulding, crystal sconces and a wood-grain door",
+    "title": "Design That Goes Beyond Appearance.",
+    "intro": "Good design is not simply about following trends or creating beautiful photographs. It is about understanding people, recognizing possibilities, solving spatial challenges, and making thoughtful decisions that contribute to the quality of everyday life.",
+    "items": [
+      { "name": "Authenticity", "text": "Every space should reflect the individuality, lifestyle, and identity of the people who use it." },
+      { "name": "Thoughtfulness", "text": "Every design decision should have a purpose, balancing aesthetics, function, comfort, and practicality." },
+      { "name": "Timelessness", "text": "We create interiors that remain meaningful beyond changing trends, with lasting character, material integrity, and enduring appeal." }
+    ]
+  },
+  "principal": {
+    "name": "IDr. Danes C. Ganancial, PIID",
+    "title": "Principal Designer | Licensed Interior Designer",
+    "body": [
+      "Founded and led by Principal Interior Designer IDr. Danes C. Ganancial, PIID, DCG Design Studio brings together a decade of practice, licensed design expertise, and a neuro-aesthetic perspective to create environments rooted in proportion, warmth, and purpose.",
+      "From compact city residences to multi-generational homes and healthcare spaces, every project begins with listening — and evolves through thoughtful planning, material intelligence, and detail-led execution."
+    ],
+    "photo": "palladium/dcg-115",
+    "alt": "Round walnut dining table set with terracotta tableware in front of a mirrored wall"
+  },
+  "process": [
+    { "name": "Discover", "text": "We understand your needs, lifestyle, priorities, site conditions, and project goals." },
+    { "name": "Develop", "text": "We translate the brief into spatial concepts, design direction, materials, and technical details." },
+    { "name": "Coordinate", "text": "We align drawings, specifications, budgets, and project stakeholders before implementation." },
+    { "name": "Realise", "text": "We support the design through site coordination, review, refinement, and handover." }
+  ],
+  "categories": [
+    { "n": "01", "name": "Design Consultancy & Creative Development", "services": [
+      { "name": "DCG Consultation", "text": "For homeowners and clients who need professional design advice, space-planning guidance, or direction before starting a project.", "price": "Quotation upon inquiry, based on consultation scope and duration." },
+      { "name": "DCG Design Styling", "text": "For clients looking to refresh, refine, or elevate an existing space through furniture arrangement, color coordination, accessories, and finishing touches.", "price": "Quotation based on the area and styling requirements." },
+      { "name": "DCG 3D Visualization", "text": "For clients who want to visualize their proposed interiors through realistic 3D perspectives before implementation.", "price": "Based on the number of spaces, views, design details, and revisions required." }
+    ]},
+    { "n": "02", "name": "Furniture, FF&E & Bespoke Solutions", "services": [
+      { "name": "DCG FF&E", "text": "Professional assistance with furniture, furnishings, equipment, lighting, materials, finishes, and product selection.", "price": "Based on the project scope and level of sourcing and procurement coordination." },
+      { "name": "DCG Bespoke Furniture & Custom Millwork", "text": "Made-to-order furniture, modular kitchens, wardrobes, cabinetry, and custom-built interior elements designed around your space and lifestyle.", "price": "Individually quoted based on design, dimensions, materials, finishes, hardware, and fabrication requirements." }
+    ]},
+    { "n": "03", "name": "Professional Interior Design", "services": [
+      { "name": "DCG Full Interior Design Service", "text": "Our comprehensive design service, covering design conceptualization, space planning, technical drawings, material specifications, 3D visualization, and design development.", "price": "Project-based professional fee, determined by the scope and complexity of the project." }
+    ]},
+    { "n": "04", "name": "Project Implementation", "services": [
+      { "name": "Project & Site Coordination / Project Management", "text": "Design-related coordination and implementation support to help maintain the integrity of the approved design throughout the project.", "price": "Based on project duration, site requirements, and agreed responsibilities." },
+      { "name": "DCG Design & Build", "text": "An integrated design and implementation service for selected residential and commercial projects.", "price": "Customized project quotation following design assessment, scope definition, and budget planning." }
+    ]},
+    { "n": "05", "name": "Creative & Educational Services", "services": [
+      { "name": "DCG Learning", "text": "Educational workshops, design resources, renovation guides, and digital learning materials.", "price": "Varies according to the program, format, and learning materials offered." },
+      { "name": "DCG Special Projects", "text": "Creative spatial projects, including event styling, exhibitions, retail displays, stage environments, and special installations.", "price": "Customized quotation based on creative direction, production requirements, materials, and installation scope." }
+    ]}
+  ],
+  "pricingNote": "Professional design fees, construction costs, materials, furniture, equipment, fabrication, delivery, and other third-party expenses may be quoted separately depending on the agreed scope and contract.",
+  "reviews": [
+    { "quote": "They listened first. The bedroom feels like a hotel suite, but it is still clearly ours, and every finish was explained before we said yes.", "name": "Carla M.", "role": "Condominium owner, Iloilo City" },
+    { "quote": "Seeing the 3D views before anything was built saved us from two expensive mistakes. The final house looks exactly like the renders.", "name": "Ramon T.", "role": "Homeowner, Iloilo" },
+    { "quote": "The custom kitchen and wardrobes were drawn to the centimetre and the fabricator followed the drawings. No guesswork on site.", "name": "Patricia L.", "role": "Residence renovation" }
+  ],
+  "faq": [
+    { "q": "How much does an interior design project cost?", "a": "Our professional fees are based on the project's scope, space requirements, design complexity, level of detail, and services involved. We do not publish fixed rates: tell us about your space and we prepare a proposal with the recommended services, scope of work and professional fees." },
+    { "q": "Which areas do you serve?", "a": "Iloilo City, Oton, Bacolod City, Cebu City and Metro Manila." },
+    { "q": "Can I order 3D visualization only?", "a": "Yes. 3D visualization may be commissioned independently or incorporated into a complete interior design package." },
+    { "q": "Are furniture, materials and construction included in the design fee?", "a": "Professional design fees, construction costs, materials, furniture, equipment, fabrication, delivery, and other third-party expenses may be quoted separately depending on the agreed scope and contract." },
+    { "q": "Do you also build, or only design?", "a": "Both. DCG Design & Build is an integrated design and implementation service for selected residential and commercial projects, subject to project assessment, agreed scope, qualified project partners, and project agreement." },
+    { "q": "What happens after I send an inquiry?", "a": "We review your project information, clarify requirements where needed, and prepare a recommended service scope and proposal or quotation." }
+  ],
+  "inquiry": {
+    "title": "Let's create a space that is <em>distinctively</em> yours.",
+    "text": "Every project begins with a conversation. Tell us about your space, your requirements, preferred design direction, and estimated budget.",
+    "fields": ["Your name and mobile or email", "Preferred service", "Project location and type", "Approximate floor area (optional)", "Target timeline", "Indicative budget", "A short description of your space"],
+    "hours": "Monday – Saturday · 9:00 AM – 5:00 PM PHT",
+    "areas": "Iloilo City · Oton · Bacolod City · Cebu City · Metro Manila"
+  }
+}

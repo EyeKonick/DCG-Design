@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "_originals/website-ideas/dcg_design_studio_website.html"
+        ],
+        "createdAt": "2026-12-14T21:08:57.553Z",
+        "reason": "assistant decided: client's own draft copied into read-only _originals (reference only, never served or edited per skill rules)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getSite } from '../lib/site';
+const site = await getSite();
+---
+<BaseLayout title={`Page not found | ${site.name}`} noindex>
+  <Header links={[{ href: '/', label: 'Home' }]} cta={{ href: site.messenger || '/', label: 'Start a Project' }} />
+  <main id="main" class="not-found wrap">
+    <p class="label">404</p>
+    <h1>We couldn't find <em>that page</em></h1>
+    <p class="muted">The link may be old or mistyped.</p>
+    <p><a class="btn btn-primary" href="/">Back to the home page</a></p>
+  </main>
+  <Footer />
+</BaseLayout>
+<style>
+  .not-found { min-height: 80vh; display: grid; align-content: center; gap: 24px; padding-block: 160px 96px; }
+</style>

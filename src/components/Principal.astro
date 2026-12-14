@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo/logo.jpeg';
+import c from '../data/content.json';
+const p = c.principal;
+---
+<section class="section principal" id="about" aria-labelledby="pd-title">
+  <div class="wrap grid">
+    <figure class="plate" data-reveal>
+      <Image src={logo} alt="DCG Design Studio logo" widths={[400, 800]} sizes="(max-width: 900px) 70vw, 30vw" />
+    </figure>
+    <div class="copy">
+      <p class="label" data-reveal>07 <b>/ Principal Designer</b></p>
+      <h2 id="pd-title" data-split>{p.name}</h2>
+      <p class="title" data-reveal>{p.title}</p>
+      {p.body.map((x) => <p class="muted" data-reveal>{x}</p>)}
+      <ul class="creds" data-reveal>
+        {c.hero.credentials.map((x) => <li>{x}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 112px); align-items: center; }
+  .plate { background: #2b2b2b; outline: 1px solid var(--stone); outline-offset: 14px; }
+  .plate :global(img) { width: 100%; height: auto; }
+  .copy { display: grid; gap: 20px; max-width: 640px; }
+  h2 { font-size: clamp(36px, 4vw, 62px); }
+  .title { font-size: 12px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+  .creds { display: grid; margin-top: 10px; border-top: 1px solid var(--stone); }
+  .creds li { padding: 14px 0; border-bottom: 1px solid var(--stone); font-family: var(--serif); font-size: 22px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .plate { max-width: 360px; } }
+</style>

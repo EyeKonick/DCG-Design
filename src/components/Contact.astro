@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+import { getSite, primaryContact } from '../lib/site';
+import c from '../data/content.json';
+const site = await getSite();
+const contact = primaryContact(site);
+const q = c.inquiry;
+const tel = site.phone.replace(/[^+\d]/g, '');
+---
+<section class="contact dark lamp" id="contact" data-nav-dark aria-labelledby="contact-title">
+  <div class="wrap inner">
+    <p class="label" data-reveal>12 <b>/ Start a Project</b></p>
+    <h2 id="contact-title" data-split set:html={q.title} />
+    <p class="lede center" data-reveal>{q.text}</p>
+    <div class="actions" data-reveal>
+      {contact && <a class="btn btn-primary btn-sweep" href={contact.href} target="_blank" rel="noopener">Start a Project on Messenger <Icon name="arrow" /></a>}
+      {site.whatsapp && <a class="btn btn-ghost" href={site.whatsapp} target="_blank" rel="noopener">Request a Quotation on WhatsApp</a>}
+    </div>
+  </div>
+
+  <div class="wrap cols">
+    <div class="tell" data-reveal>
+      <p class="h">What to tell us</p>
+      <ol>{q.fields.map((f, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{f}</li>)}</ol>
+      <p class="muted small">We review your project information, clarify requirements where needed, and prepare a recommended service scope and proposal or quotation.</p>
+    </div>
+    <dl class="info" data-reveal>
+      <div><dt>Phone &amp; WhatsApp</dt><dd><a class="tlink" href={`tel:${tel}`}>{site.phone}</a></dd></div>
+      <div><dt>Email</dt><dd><a class="tlink" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+      <div><dt>Facebook</dt><dd><a class="tlink" href={site.facebook} target="_blank" rel="noopener">facebook.com/dcgdesignstudio</a></dd></div>
+      <div><dt>Studio</dt><dd>{site.address}</dd></div>
+      <div><dt>Studio hours</dt><dd>{q.hours}</dd></div>
+      <div><dt>Service areas</dt><dd>{q.areas}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .contact { --accent: var(--gold-light); --lamp-h: 520px; --lamp-pad: clamp(120px, 14vw, 180px); padding-bottom: var(--section); }
+  .inner { display: grid; justify-items: center; gap: 26px; text-align: center; }
+  h2 { font-size: clamp(42px, 5.6vw, 90px); max-width: 16ch; }
+  .center { margin-inline: auto; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 8px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); margin-top: clamp(72px, 9vw, 128px); padding-top: 48px; border-top: 1px solid var(--line-dark); text-align: left; }
+  .h { font-family: var(--serif); font-size: 30px; margin-bottom: 18px; }
+  .tell ol { display: grid; margin-bottom: 20px; }
+  .tell li { display: flex; gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--line-dark); }
+  .tell li span { color: var(--gold-light); font-size: 12px; letter-spacing: .14em; padding-top: 4px; }
+  .small { font-size: 15px; }
+  .info { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; margin: 0; align-content: start; }
+  .info div { display: grid; gap: 6px; }
+  dt { font-size: 11px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-light); }
+  dd { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+  @media (max-width: 900px) {
+    .cols, .info { grid-template-columns: 1fr; }
+    .actions .btn { flex: 1 1 100%; }
+  }
+</style>

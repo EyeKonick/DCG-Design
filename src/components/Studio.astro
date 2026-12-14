@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '../lib/photos';
+import c from '../data/content.json';
+const s = c.studio;
+---
+<section class="section studio" id="studio" aria-labelledby="studio-title">
+  <div class="wrap grid">
+    <div class="lead">
+      <p class="label" data-reveal>01 <b>/ The Studio</b></p>
+      <h2 id="studio-title" class="statement" data-scroll-text>{s.statement}</h2>
+    </div>
+    <figure class="frame pic" data-clip="up">
+      <Image src={photo(s.photo)} alt={s.photoAlt} widths={[600, 1000, 1400]} sizes="(max-width: 900px) 100vw, 34vw" />
+    </figure>
+    <div class="body">
+      {s.body.map((p) => <p data-reveal>{p}</p>)}
+      <a class="tlink more" href="#services" data-reveal>Explore Our Services</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="stats">
+      {s.stats.map((f) => (
+        <li data-reveal>
+          <p class="num"><span data-count={f.count}>{f.value}</span>{f.unit && <span class="unit">{f.unit}</span>}</p>
+          <p class="cap">{f.label}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(24px, 3vw, 48px); align-items: start; }
+  .lead { grid-column: 1 / 9; display: grid; gap: 28px; }
+  .statement { font-size: clamp(40px, 5.4vw, 88px); line-height: 1.02; }
+  .pic { grid-column: 9 / 13; grid-row: 1 / 3; aspect-ratio: 4 / 5; margin-top: 12px; }
+  .pic :global(img) { height: 100%; }
+  .body { grid-column: 3 / 8; display: grid; gap: 18px; color: var(--ink-soft); }
+  .more { justify-self: start; margin-top: 8px; font-size: 12px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--ink); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(64px, 8vw, 120px); border-top: 1px solid var(--stone); }
+  .stats li { padding: 32px 28px 0 0; display: grid; gap: 8px; }
+  .stats li + li { padding-left: 28px; border-left: 1px solid var(--stone); }
+  .num { font-family: var(--serif); font-weight: 300; font-size: clamp(56px, 6vw, 96px); line-height: 1; font-variant-numeric: tabular-nums; }
+  .unit { color: var(--gold); }
+  .cap { font-size: 12px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); }
+  @media (max-width: 900px) {
+    .lead, .pic, .body { grid-column: 1 / -1; grid-row: auto; }
+    .pic { aspect-ratio: 4 / 3; }
+    .stats { grid-template-columns: 1fr; }
+    .stats li, .stats li + li { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--stone); }
+  }
+</style>

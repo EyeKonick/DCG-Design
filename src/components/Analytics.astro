@@ -1,0 +1,9 @@
+---
+// Alipato analytics tracker. Prints nothing on demos: only on a production build of a launched site
+// (`launch: true`) with a valid `analyticsKey` in src/data/site.json. Set up by the seo-launch skill.
+import { getSite } from '../lib/site';
+const site = await getSite();
+const key = site.analyticsKey.trim();
+const show = import.meta.env.PROD && site.launch && /^[a-f0-9]{8,64}$/.test(key);
+---
+{show && <script is:inline defer src="https://alipato-app.vercel.app/t.js" data-site={key}></script>}

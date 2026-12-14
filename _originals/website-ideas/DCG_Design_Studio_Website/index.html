@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DCG Design Studio — bespoke interior design, thoughtful spaces, and timeless living. Explore professional services and request a personalized quotation.">
+<title>Services & Pricing | DCG Design Studio</title>
+<style>
+:root{--ink:#252522;--muted:#77766f;--gold:#b69a68;--cream:#f6f3ed;--paper:#fffefa;--line:#e7e1d6;--dark:#1e201e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Aptos",Arial,sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(255,254,250,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-family:Georgia,serif;font-size:19px;letter-spacing:.16em;font-weight:600}.brand small{display:block;font:9px Arial,sans-serif;letter-spacing:.3em;color:var(--gold);margin-top:2px}
+nav{display:flex;align-items:center;gap:25px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5e5d57}nav a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border:1px solid var(--gold);background:var(--gold);color:white;font-size:11px;letter-spacing:.13em;text-transform:uppercase;transition:.2s;cursor:pointer}.btn:hover{background:#9d8050;border-color:#9d8050}.btn.outline{background:transparent;color:var(--ink)}.btn.outline:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.hero{background:linear-gradient(90deg,rgba(24,25,23,.78),rgba(24,25,23,.22)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85') center/cover;min-height:590px;display:flex;align-items:center;color:white}
+.hero-copy{max-width:690px;padding:90px 0}.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:700}.hero h1{font:clamp(42px,6vw,76px)/1.04 Georgia,serif;font-weight:400;margin:22px 0}.hero p{max-width:560px;color:#eee9df;font-size:16px}.hero .btn{margin:18px 10px 0 0}
+section{padding:92px 0}.section-head{max-width:700px;margin-bottom:42px}.section-head h2{font:clamp(32px,4vw,48px)/1.12 Georgia,serif;font-weight:400;margin:12px 0}.section-head p{color:var(--muted);margin:0}
+.intro{background:var(--cream)}.intro-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:center}.intro-quote{font:italic 27px/1.35 Georgia,serif;color:#4b493f;border-left:2px solid var(--gold);padding-left:25px}.intro-copy p{color:#65645e}
+.group-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:40px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service{border:1px solid var(--line);padding:26px;background:#fff;min-height:255px;display:flex;flex-direction:column}.service .num{font:13px Georgia,serif;color:var(--gold)}.service h3{font:22px/1.2 Georgia,serif;font-weight:400;margin:13px 0}.service p{font-size:13px;color:var(--muted);margin:0 0 18px}.service .price{margin-top:auto;padding-top:15px;border-top:1px solid var(--line);font-size:11px;line-height:1.5;color:#8a7148}
+.price-band{background:var(--dark);color:white}.price-band .section-head p{color:#c8c5bc}.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.price-panel{border:1px solid #55564f;padding:30px}.price-panel h3{font:25px Georgia,serif;font-weight:400;margin:0 0 12px}.price-panel p{font-size:13px;color:#cbc8bf}.price-panel .small{color:#d0b88d;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.documents{background:var(--cream)}.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.doc{background:var(--paper);border:1px solid var(--line);padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px}.doc h3{font:22px Georgia,serif;font-weight:400;margin:0 0 6px}.doc p{font-size:12px;color:var(--muted);margin:0}
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.step{border-top:1px solid var(--gold);padding-top:18px}.step b{font:28px Georgia,serif;color:var(--gold)}.step h3{font:22px Georgia,serif;font-weight:400;margin:10px 0}.step p{font-size:13px;color:var(--muted)}
+.quote{background:#eeebe3}.quote-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:65px;align-items:start}.quote-copy h2{font:clamp(34px,4vw,48px)/1.1 Georgia,serif;font-weight:400;margin:12px 0}.quote-copy p{color:var(--muted)}form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--paper);padding:30px;border:1px solid var(--line)}label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#666}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}input,select,textarea{width:100%;padding:13px;border:1px solid #dcd6ca;background:#fffefa;color:var(--ink);font:14px Arial}textarea{min-height:110px;resize:vertical}.form-note{font-size:11px;color:var(--muted);grid-column:1/-1;margin:0}
+footer{background:var(--dark);color:white;padding:50px 0 28px}.foot{display:flex;justify-content:space-between;gap:30px;align-items:flex-start}.foot p{font-size:12px;color:#c4c1b8;max-width:440px}.foot-links{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:#ded8ca}.copyright{border-top:1px solid #454640;margin-top:35px;padding-top:18px;font-size:10px;color:#a9a79f;display:flex;justify-content:space-between;gap:20px}
+@media(max-width:800px){nav{display:none}.hero{min-height:540px}.intro-grid,.quote-grid{grid-template-columns:1fr;gap:28px}.cards{grid-template-columns:repeat(2,1fr)}.pricing-grid,.doc-grid{grid-template-columns:1fr}.process{grid-template-columns:1fr}.foot{flex-direction:column}}
+@media(max-width:540px){.wrap{width:min(100% - 32px,1160px)}section{padding:66px 0}.nav{height:68px}.brand{font-size:16px}.hero-copy{padding:70px 0}.hero h1{font-size:44px}.cards{grid-template-columns:1fr}.doc{align-items:flex-start;flex-direction:column}form{grid-template-columns:1fr;padding:20px}.field.full,.form-note{grid-column:auto}.copyright{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top">DCG DESIGN STUDIO<small>INTERIOR DESIGN · ILOILO</small></a>
+  <nav><a href="#philosophy">Philosophy</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#resources">Catalog</a></nav>
+  <a class="btn outline" href="#inquiry">Request a Quote</a>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap"><div class="hero-copy">
+    <div class="eyebrow">Bespoke Interiors · Thoughtful Spaces · Timeless Living</div>
+    <h1>Spaces with meaning.<br>Design with intention.</h1>
+    <p>We create considered interiors shaped around the people who inhabit them — balancing individuality, function, comfort, and enduring character.</p>
+    <a class="btn" href="#services">Explore Our Services</a><a class="btn outline" href="#inquiry">Start a Conversation</a>
+  </div></div>
+</section>
+
+<section class="intro" id="philosophy"><div class="wrap intro-grid">
+  <div><div class="eyebrow">The DCG Approach</div><div class="intro-quote">“A well-designed space should feel unmistakably yours — not simply beautiful, but meaningful to live in.”</div></div>
+  <div class="intro-copy"><div class="section-head"><h2>Authentic by nature.<br>Thoughtful by design.</h2></div>
+    <p>At DCG Design Studio, design begins with listening. We study how a space is used, what matters to the people who live or work in it, and how thoughtful decisions can bring clarity, comfort, and character to everyday environments.</p>
+    <p>Our work is guided by three principles: <strong>Authenticity</strong> — spaces that reflect the individuality of their users; <strong>Thoughtfulness</strong> — decisions that balance aesthetics and function; and <strong>Timelessness</strong> — interiors with lasting relevance beyond passing trends.</p>
+    <p><strong>IDr. Danes C. Ganancial, PIID</strong><br>Principal Designer · Licensed Interior Designer</p>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">What We Do</div><h2>Professional services, shaped around your project.</h2><p>From a focused design consultation to a comprehensive interior transformation, each engagement is defined by your needs, project conditions, and agreed scope.</p></div>
+  <div class="group-label">Design Consultancy & Creative Development</div>
+  <div class="cards">
+    <article class="service"><span class="num">01 / CONSULTANCY</span><h3>DCG Design Consultation</h3><p>Professional guidance, site and space assessment, preliminary planning, design direction, and practical recommendations before you begin.</p><div class="price">Quotation based on consultation scope and duration.</div></article>
+    <article class="service"><span class="num">02 / STYLING</span><h3>DCG Design Styling</h3><p>Furniture arrangement, color and texture coordination, accessories, artwork, lighting ambiance, and finishing touches for existing spaces.</p><div class="price">Quoted according to area and styling requirements.</div></article>
+    <article class="service"><span class="num">03 / VISUALIZATION</span><h3>DCG 3D Visualization</h3><p>3D modeling, realistic perspectives, material and finish visualization, lighting, furniture, and presentation visuals.</p><div class="price">Based on spaces, views, detail level, and revisions.</div></article>
+  </div>
+  <div class="group-label">Furniture, FF&E & Bespoke Solutions</div>
+  <div class="cards">
+    <article class="service"><span class="num">04 / FF&E</span><h3>DCG FF&E Services</h3><p>Furniture, furnishings, equipment, lighting, window treatments, finishes, and product selection, specification, sourcing, and procurement coordination.</p><div class="price">Based on scope and coordination requirements.</div></article>
+    <article class="service"><span class="num">05A / BESPOKE</span><h3>Bespoke Furniture</h3><p>Made-to-order furniture concepts, dimensions, materials, upholstery, fabrication drawings, and coordination with selected local fabricators.</p><div class="price">Individually quoted by design and fabrication details.</div></article>
+    <article class="service"><span class="num">05B / MILLWORK</span><h3>Modular Kitchen & Custom Millwork</h3><p>Custom kitchens, wardrobes, built-in storage, vanities, cabinetry, wall panels, hardware, and integrated detailing.</p><div class="price">Quoted according to dimensions, materials, and specifications.</div></article>
+  </div>
+  <div class="group-label">Professional Interior Design</div>
+  <div class="cards">
+    <article class="service"><span class="num">06 / SIGNATURE SERVICE</span><h3>Full Interior Design Service</h3><p>Briefing, site assessment, concept development, space planning, 2D drawings, technical details, material specifications, FF&E schedules, and 3D visualization.</p><div class="price">Project-based professional fee, based on scope and complexity.</div></article>
+  </div>
+  <div class="group-label">Project Implementation</div>
+  <div class="cards">
+    <article class="service"><span class="num">07 / COORDINATION</span><h3>Project & Site Coordination</h3><p>Design intent clarification, contractor and supplier coordination, sample review, scheduled site visits, design-related reviews, and handover coordination.</p><div class="price">Based on duration, site needs, and agreed responsibilities.</div></article>
+    <article class="service"><span class="num">08 / INTEGRATED DELIVERY</span><h3>DCG Design & Build</h3><p>An integrated design and implementation approach coordinating design professionals, contractors, specialist trades, suppliers, fabrication, and installation.</p><div class="price">Customized quotation after scope and budget assessment.</div></article>
+  </div>
+  <div class="group-label">Creative & Educational Services</div>
+  <div class="cards">
+    <article class="service"><span class="num">09 / EDUCATION</span><h3>DCG Learning</h3><p>Workshops, renovation guides, design resources, digital templates, and learning materials for homeowners, students, and design enthusiasts.</p><div class="price">Rates vary by program and format.</div></article>
+    <article class="service"><span class="num">10 / SPECIAL PROJECTS</span><h3>DCG Special Projects</h3><p>Event styling, exhibitions, retail displays, visual merchandising, stage and set environments, themed installations, and spatial storytelling.</p><div class="price">Customized quotation based on production scope.</div></article>
+  </div>
+</div></section>
+
+<section class="price-band" id="pricing"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Pricing & Engagement</div><h2>Clear scope. Considered investment.</h2><p>We do not use a one-price-fits-all model. Professional fees are developed around the project’s requirements, level of detail, design complexity, and services requested.</p></div>
+  <div class="pricing-grid">
+    <div class="price-panel"><div class="small">Focused creative services</div><h3>Scoped Service Packages</h3><p>Consultation, styling, 3D visualization, FF&E, learning programs, and special projects are quoted according to the agreed deliverables and service requirements.</p></div>
+    <div class="price-panel"><div class="small">Comprehensive engagements</div><h3>Personalized Project Proposals</h3><p>Full interior design, bespoke furniture, custom millwork, project coordination, and Design & Build receive a project-specific proposal following an initial assessment.</p></div>
+  </div>
+  <p style="font-size:12px;color:#d0ccc2;margin-top:24px">Professional design fees, construction costs, materials, furniture, equipment, fabrication, delivery, and other third-party expenses may be quoted separately depending on the agreed scope and contract.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head"><div class="eyebrow">The Process</div><h2>From first conversation to considered outcome.</h2><p>A clear process helps align expectations, design direction, scope, and investment.</p></div>
+  <div class="process">
+    <div class="step"><b>01</b><h3>Tell us about your project</h3><p>Share your space, goals, preferred design direction, location, timeline, and estimated budget.</p></div>
+    <div class="step"><b>02</b><h3>Review & define the scope</h3><p>We assess your requirements and identify the appropriate services, deliverables, and project considerations.</p></div>
+    <div class="step"><b>03</b><h3>Receive your proposal</h3><p>We prepare a proposal outlining the agreed scope, professional fees, applicable project costs, schedule, and terms.</p></div>
+  </div>
+</div></section>
+
+<section class="documents" id="resources"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Explore the Studio</div><h2>Download our service guides.</h2><p>Review the service portfolio and pricing approach at your convenience.</p></div>
+  <div class="doc-grid">
+    <div class="doc"><div><h3>Service Portfolio</h3><p>Explore our service scopes, deliverables, and design approach.</p></div><a class="btn outline" href="assets/DCG_Design_Studio_Service_Portfolio.pdf" download>Download PDF</a></div>
+    <div class="doc"><div><h3>Pricing & Service Packages</h3><p>Understand our quotation approach and service pricing structure.</p></div><a class="btn outline" href="assets/DCG_Design_Studio_Pricing_and_Service_Packages.pdf" download>Download PDF</a></div>
+  </div>
+</div></section>
+
+<section class="quote" id="inquiry"><div class="wrap quote-grid">
+  <div class="quote-copy"><div class="eyebrow">Start a Conversation</div><h2>Let’s create a space that is distinctively yours.</h2><p>Tell us a little about your project. Prepare your inquiry and continue the conversation with DCG Design Studio through our Facebook page.</p><p><strong>DCG Design Studio</strong><br>Iloilo, Philippines<br>Serving Iloilo and selected projects beyond the region.</p></div>
+  <form id="quoteForm">
+    <div class="field"><label for="name">Your name</label><input id="name" name="name" placeholder="Full name" required></div>
+    <div class="field"><label for="contact">Contact details</label><input id="contact" name="contact" placeholder="Email or mobile number" required></div>
+    <div class="field"><label for="service">Service of interest</label><select id="service" name="service" required><option value="">Select a service</option><option>Design Consultation</option><option>Design Styling</option><option>3D Visualization</option><option>FF&E Services</option><option>Bespoke Furniture / Custom Millwork</option><option>Full Interior Design</option><option>Project & Site Coordination</option><option>Design & Build</option><option>DCG Learning</option><option>Special Projects</option><option>Not sure yet — I need guidance</option></select></div>
+    <div class="field"><label for="location">Project location</label><input id="location" name="location" placeholder="City / Municipality" required></div>
+    <div class="field"><label for="type">Project type</label><select id="type" name="type"><option>Residential</option><option>Commercial</option><option>Hospitality</option><option>Retail / Exhibition / Event</option><option>Other</option></select></div>
+    <div class="field"><label for="budget">Estimated budget</label><input id="budget" name="budget" placeholder="Optional — PHP"></div>
+    <div class="field full"><label for="details">Tell us about your project</label><textarea id="details" name="details" placeholder="Your goals, space requirements, preferred style, timeline, and other details..."></textarea></div>
+    <p class="form-note">Selecting “Prepare inquiry” copies your project brief and opens the DCG Design Studio Facebook page so you can send it to us. This demo form does not submit or store information on a server.</p>
+    <div class="field full"><button class="btn" type="submit">Prepare Inquiry & Open Facebook</button></div>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="foot"><div><div class="brand">DCG DESIGN STUDIO<small>INTERIOR DESIGN · ILOILO</small></div><p>Thoughtfully designed interiors shaped by authenticity, thoughtful decisions, and timeless character.</p></div>
+  <div class="foot-links"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#resources">Download Catalog</a><a href="https://www.facebook.com/dcgdesignstudio" target="_blank" rel="noopener">Facebook Page ↗</a></div></div>
+  <div class="copyright"><span>© <span id="year"></span> DCG Design Studio. All rights reserved.</span><span>IDr. Danes C. Ganancial, PIID · Principal Designer</span></div>
+</div></footer>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('quoteForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const d = new FormData(this);
+  const brief = [
+    'DCG DESIGN STUDIO — PROJECT INQUIRY',
+    'Name: '+d.get('name'),
+    'Contact: '+d.get('contact'),
+    'Service: '+d.get('service'),
+    'Project location: '+d.get('location'),
+    'Project type: '+d.get('type'),
+    'Estimated budget: '+(d.get('budget') || 'Not specified'),
+    'Project details: '+(d.get('details') || 'Not specified')
+  ].join('\n');
+  try { await navigator.clipboard.writeText(brief); alert('Your inquiry brief has been copied. Paste it into your message to DCG Design Studio.'); }
+  catch(err) { window.prompt('Copy your inquiry brief, then paste it into your Facebook message:', brief); }
+  window.open('https://www.facebook.com/dcgdesignstudio','_blank','noopener');
+});
+</script>
+</body></html>

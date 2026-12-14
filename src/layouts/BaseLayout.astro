@@ -1,0 +1,30 @@
+---
+import '../styles/global.css';
+import SEO from '../components/SEO.astro';
+import Analytics from '../components/Analytics.astro';
+interface Props { title?: string; description?: string; noindex?: boolean }
+const { title, description, noindex } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <SEO title={title} description={description} noindex={noindex} />
+  <Analytics />
+  <meta name="theme-color" content="#1d1c1a">
+<!-- Paste inside <head> in BaseLayout.astro. Turns reveals on only when JS runs and motion is allowed;
+     if motion never starts within 3s, everything is shown. -->
+<script is:inline>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.__motion) document.documentElement.classList.add('revealed-all'); }, 3000);
+  }
+</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <slot />
+  <div class="cursor-badge" data-cursor-badge aria-hidden="true"></div>
+</body>
+</html>

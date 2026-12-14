@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DCG Design Studio — bespoke interior design, thoughtful space planning, and refined spaces by IDr. Danes C. Ganancial.">
+<meta name="theme-color" content="#24231f">
+<title>DCG Design Studio | Thoughtfully Designed. Beautifully Lived.</title>
+<style>
+:root{--ink:#24231f;--muted:#77736b;--cream:#f5f2eb;--paper:#fbfaf7;--sand:#d9cbb5;--gold:#a88b60;--line:#e5dfd4;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}.serif,h1,h2,h3,.brand-name{font-family:Georgia,'Times New Roman',serif;font-weight:400} .wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+header{position:absolute;top:0;left:0;width:100%;z-index:5;color:white;border-bottom:1px solid #ffffff35}.nav{height:88px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:13px}.monogram{width:43px;height:43px;border:1px solid #ffffff9c;display:grid;place-items:center;font:17px Georgia,serif;letter-spacing:2px}.brand-name{font-size:19px;letter-spacing:2px}.brand-sub{font-size:9px;letter-spacing:3px;text-transform:uppercase;opacity:.75}.links{display:flex;gap:30px;align-items:center;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}.links a{opacity:.9}.links a:hover{color:#e5cfaa}.nav-cta{border:1px solid #ffffffa8;padding:12px 17px}.menu{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{min-height:730px;height:94vh;max-height:900px;position:relative;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(22,22,20,.78),rgba(22,22,20,.28)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=85') center/cover}.hero-content{padding-top:70px;max-width:720px}.eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#dfc9a7}.hero h1{font-size:clamp(48px,7vw,88px);line-height:1.02;margin:22px 0 25px;letter-spacing:-2px}.hero p{max-width:530px;color:#e7e2d9;font-size:16px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}.btn{display:inline-block;padding:15px 23px;font-size:10px;letter-spacing:1.8px;text-transform:uppercase;transition:.2s}.btn-light{background:var(--cream);color:var(--ink)}.btn-outline{border:1px solid #ffffffa8;color:white}.btn-dark{background:var(--ink);color:white}.btn:hover{transform:translateY(-2px);opacity:.88}.scroll-note{position:absolute;bottom:32px;right:5%;font-size:9px;letter-spacing:3px;text-transform:uppercase;writing-mode:vertical-rl;color:#ffffffc9}
+.intro{padding:120px 0 110px;background:var(--cream)}.intro-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:10%;align-items:center}.section-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}h2{font-size:clamp(36px,4.5vw,58px);line-height:1.12;margin:17px 0 24px;letter-spacing:-1px}.intro-copy{font-size:16px;color:#625f58;max-width:570px}.signature{margin-top:30px;color:var(--muted);font:italic 17px Georgia,serif}.intro-image{height:520px;position:relative}.intro-image img{width:100%;height:100%;object-fit:cover}.image-caption{position:absolute;bottom:-22px;left:-25px;background:var(--paper);padding:22px 26px;font:italic 17px Georgia,serif;box-shadow:0 10px 35px #0000000c}
+.services{padding:115px 0;background:var(--paper)}.center{text-align:center}.center .lead{max-width:620px;margin:0 auto;color:var(--muted)}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:65px;border:1px solid var(--line)}.service{background:var(--paper);padding:38px 32px;min-height:245px}.service .num{font:italic 15px Georgia,serif;color:var(--gold)}.service h3{font-size:25px;margin:20px 0 12px}.service p{font-size:13px;color:var(--muted);margin:0}
+.portfolio{padding:115px 0;background:#eae5dc}.portfolio-head{display:flex;justify-content:space-between;align-items:end;gap:30px}.portfolio-head p{max-width:390px;color:var(--muted);font-size:14px}.projects{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:18px;margin-top:45px}.project{position:relative;overflow:hidden;background:#d3c9ba;min-height:430px}.project:nth-child(2){margin-top:55px;min-height:375px}.project:nth-child(3){margin-top:110px;min-height:320px}.project img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .7s}.project:hover img{transform:scale(1.04)}.project:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#0009)}.project-caption{position:absolute;z-index:1;bottom:22px;left:24px;color:white}.project-caption small{font-size:9px;letter-spacing:2px;text-transform:uppercase}.project-caption h3{font-size:25px;margin:5px 0}
+.process{padding:115px 0;background:var(--paper)}.process-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:10%}.steps{border-top:1px solid var(--line)}.step{display:grid;grid-template-columns:55px 1fr;gap:20px;padding:23px 0;border-bottom:1px solid var(--line)}.step span{font:italic 18px Georgia,serif;color:var(--gold)}.step h3{font-size:22px;margin:0 0 6px}.step p{margin:0;color:var(--muted);font-size:13px}
+.quote{padding:100px 24px;background:var(--ink);color:var(--cream);text-align:center}.quote blockquote{font:clamp(28px,4vw,47px)/1.25 Georgia,serif;max-width:850px;margin:0 auto}.quote p{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#c8b18d;margin-top:30px}
+.about{padding:115px 0;background:var(--cream)}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}.about-photo{height:520px;background:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85') center/cover}.about p{color:#625f58}.credential{display:flex;gap:18px;margin-top:30px;padding-top:25px;border-top:1px solid #d9d1c5}.credential strong{display:block;font:22px Georgia,serif}.credential span{font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.contact{padding:110px 0;background:#d9cbb5}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:center}.contact p{color:#62584a;max-width:450px}.contact-card{background:var(--paper);padding:38px}.contact-card h3{font-size:27px;margin:0 0 12px}.contact-card p{font-size:13px}.contact-card .btn{margin-top:12px}
+footer{background:#1d1d1a;color:#d8d2c8;padding:38px 0}.footer-row{display:flex;justify-content:space-between;gap:25px;align-items:center}.footer-brand{font:18px Georgia,serif;letter-spacing:2px}.footer-note{font-size:10px;color:#a9a399;letter-spacing:1px}.social{font-size:10px;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid #8f8068;padding-bottom:5px}
+@media(max-width:800px){.links{display:none;position:absolute;top:88px;left:0;width:100%;padding:25px;background:#24231f;flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.hero{min-height:690px;height:88vh}.intro-grid,.process-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:45px}.intro-image{height:400px;margin-left:20px}.service-grid{grid-template-columns:1fr 1fr}.projects{grid-template-columns:1fr 1fr}.project{min-height:340px}.project:nth-child(2),.project:nth-child(3){margin-top:0;min-height:340px}.project:nth-child(3){grid-column:span 2}.portfolio-head{display:block}.about-photo{height:400px}.footer-row{flex-direction:column;align-items:flex-start}}
+@media(max-width:520px){.wrap{width:min(100% - 34px,1160px)}.nav{height:76px}.brand-name{font-size:16px}.brand-sub{font-size:8px}.hero h1{font-size:52px}.hero{min-height:660px}.intro,.services,.portfolio,.process,.about,.contact{padding:78px 0}.service-grid{grid-template-columns:1fr}.service{min-height:0;padding:28px}.projects{grid-template-columns:1fr}.project,.project:nth-child(2),.project:nth-child(3){min-height:360px;grid-column:auto}.image-caption{left:-10px}.quote{padding:75px 22px}.contact-card{padding:27px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#home" aria-label="DCG Design Studio home"><div class="monogram">DCG</div><div><div class="brand-name">DCG DESIGN STUDIO</div><div class="brand-sub">Interior Design • Iloilo</div></div></a>
+  <nav class="links" id="navlinks"><a href="#about">Studio</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#process">Our Approach</a><a href="#contact" class="nav-cta">Start a Project</a></nav>
+  <button class="menu" aria-label="Toggle navigation" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-content">
+  <div class="eyebrow">Considered spaces. Personal stories.</div>
+  <h1>Thoughtfully<br>Designed.<br><em>Beautifully Lived.</em></h1>
+  <p>We create meaningful interiors where refined aesthetics meet everyday function — spaces shaped around the people who live, work, and gather in them.</p>
+  <div class="actions"><a class="btn btn-light" href="#portfolio">Explore Our Work</a><a class="btn btn-outline" href="https://www.facebook.com/dcgdesignstudio" target="_blank" rel="noopener">Connect on Facebook ↗</a></div>
+</div><div class="scroll-note">Discover the DCG approach</div></section>
+
+<section class="intro" id="about"><div class="wrap intro-grid">
+  <div><div class="section-label">The studio philosophy</div><h2>Design is more than what meets the eye.</h2>
+    <p class="intro-copy">At DCG Design Studio, every space begins with a conversation. We listen, observe, and translate your needs into thoughtful design solutions — balancing beauty, comfort, purpose, and the details that make a place distinctly yours.</p>
+    <p class="intro-copy">Our work is guided by a belief that good design should not only look exceptional; it should feel right, function beautifully, and enrich the way you experience each day.</p>
+    <div class="signature">Spaces with intention. Details with meaning.</div>
+  </div>
+  <div class="intro-image"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85" alt="Warm contemporary living room interior"><div class="image-caption">A considered balance of form and feeling.</div></div>
+</div></section>
+
+<section class="services" id="services"><div class="wrap">
+  <div class="center"><div class="section-label">What we do</div><h2>From first concept to final detail.</h2><p class="lead">A considered design process brings the vision, technical planning, materials, and implementation together.</p></div>
+  <div class="service-grid">
+    <article class="service"><div class="num">01 / CONCEPT</div><h3>Interior Design</h3><p>Concept development, mood boards, design direction, and cohesive interiors tailored to your needs and aspirations.</p></article>
+    <article class="service"><div class="num">02 / PLANNING</div><h3>Space Planning</h3><p>Thoughtful layouts, circulation, furniture planning, and technical drawings that make every square meter work beautifully.</p></article>
+    <article class="service"><div class="num">03 / VISUALIZATION</div><h3>3D Visualization</h3><p>Visual presentations that help you understand the proposed space, finishes, atmosphere, and design intent.</p></article>
+    <article class="service"><div class="num">04 / MATERIALS</div><h3>Materials & Finishes</h3><p>Curated selections of colors, surfaces, furnishings, fixtures, and details for a harmonious result.</p></article>
+    <article class="service"><div class="num">05 / BESPOKE</div><h3>Furniture & FF&E</h3><p>Furniture concepts, custom pieces, furnishings, and equipment selected to complement the overall design.</p></article>
+    <article class="service"><div class="num">06 / DELIVERY</div><h3>Project Coordination</h3><p>Design coordination and implementation guidance to help carry the approved vision through the project journey.</p></article>
+  </div>
+</div></section>
+
+<section class="portfolio" id="portfolio"><div class="wrap">
+  <div class="portfolio-head"><div><div class="section-label">Selected inspiration</div><h2>Spaces that tell a story.</h2></div><p>Every project is an opportunity to create an atmosphere that feels personal, purposeful, and enduring. Replace these sample images with your completed DCG projects.</p></div>
+  <div class="projects">
+    <a class="project" href="https://www.facebook.com/dcgdesignstudio" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" alt="Neutral luxury living room"><div class="project-caption"><small>Residential interiors</small><h3>Quiet Elegance</h3></div></a>
+    <a class="project" href="https://www.facebook.com/dcgdesignstudio" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Modern interior with natural materials"><div class="project-caption"><small>Modern living</small><h3>Natural Harmony</h3></div></a>
+    <a class="project" href="https://www.facebook.com/dcgdesignstudio" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85" alt="Refined contemporary interior"><div class="project-caption"><small>Interior details</small><h3>Thoughtful Layers</h3></div></a>
+  </div>
+  <div style="text-align:center;margin-top:48px"><a class="btn btn-dark" href="https://www.facebook.com/dcgdesignstudio" target="_blank" rel="noopener">View More on Facebook ↗</a></div>
+</div></section>
+
+<section class="process" id="process"><div class="wrap process-grid">
+  <div><div class="section-label">The DCG experience</div><h2>A clear path to a more meaningful space.</h2><p style="color:var(--muted)">We believe the best results come from collaboration, clear communication, and a design process grounded in your priorities.</p></div>
+  <div class="steps">
+    <div class="step"><span>01</span><div><h3>Discover</h3><p>We get to know your vision, lifestyle, functional needs, site conditions, and project goals.</p></div></div>
+    <div class="step"><span>02</span><div><h3>Conceptualize</h3><p>We develop the design direction, spatial solutions, mood, and material language.</p></div></div>
+    <div class="step"><span>03</span><div><h3>Develop</h3><p>We refine the design through drawings, specifications, and visual presentations.</p></div></div>
+    <div class="step"><span>04</span><div><h3>Coordinate</h3><p>We help align design intent, project decisions, and implementation details.</p></div></div>
+  </div>
+</div></section>
+
+<section class="quote"><blockquote>“A beautiful space is not simply seen. It is experienced, remembered, and lived in.”</blockquote><p>The DCG Design Studio philosophy</p></section>
+
+<section class="about"><div class="wrap about-grid">
+  <div class="about-photo" role="img" aria-label="Serene, contemporary interior"></div>
+  <div><div class="section-label">Meet the designer</div><h2>Design guided by expertise and intention.</h2>
+    <p>DCG Design Studio is led by <strong>IDr. Danes C. Ganancial</strong>, a Licensed Interior Designer whose approach brings together creative vision, technical understanding, and a commitment to spaces that serve people well.</p>
+    <p>With more than a decade of experience in the field, Danes values the relationship between aesthetics, function, materiality, and the realities of bringing a design to life.</p>
+    <div class="credential"><div><strong>IDr.</strong><span>Licensed Interior Designer</span></div><div><strong>10+ Years</strong><span>Professional experience</span></div></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap contact-grid">
+  <div><div class="section-label">Let's create something meaningful</div><h2>Your space has a story. Let's design its next chapter.</h2><p>Whether you are planning a home, refreshing a space, or developing a commercial interior, we would love to hear what you have in mind.</p></div>
+  <div class="contact-card"><h3>Start a conversation.</h3><p>Tell us about your project, preferred location, timeline, and the kind of space you envision. Connect with DCG Design Studio directly through our Facebook page.</p><a class="btn btn-dark" href="https://www.facebook.com/dcgdesignstudio" target="_blank" rel="noopener">Message DCG Design Studio ↗</a></div>
+</div></section>
+</main>
+<footer><div class="wrap footer-row"><div><div class="footer-brand">DCG DESIGN STUDIO</div><div class="footer-note">Interior Design • Iloilo, Philippines</div></div><a class="social" href="https://www.facebook.com/dcgdesignstudio" target="_blank" rel="noopener">Facebook / @dcgdesignstudio ↗</a><div class="footer-note">© <span id="year"></span> DCG Design Studio. All rights reserved.</div></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));</script>
+</body></html>

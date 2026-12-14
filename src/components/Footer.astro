@@ -1,0 +1,73 @@
+---
+// Library "Wordmark footer" skeleton, styled for DCG. Only real links.
+import { getSite } from '../lib/site';
+const site = await getSite();
+const tel = site.phone.replace(/[^+\d]/g, '');
+const columns = [
+  { title: 'Studio', links: [{ href: '#studio', label: 'About the Studio' }, { href: '#directory', label: 'Services' }, { href: '#projects', label: 'Selected Projects' }, { href: '#process', label: 'Our Process' }] },
+  { title: 'Contact', links: [{ href: site.messenger, label: 'Messenger' }, { href: `tel:${tel}`, label: site.phone }, { href: `mailto:${site.email}`, label: site.email }, { href: site.facebook, label: 'Facebook' }] },
+  { title: 'Guides', links: [{ href: '/docs/DCG_Design_Studio_Service_Portfolio.pdf', label: 'Service Portfolio (PDF)' }, { href: '/docs/DCG_Design_Studio_Pricing_and_Service_Packages.pdf', label: 'Pricing & Service Packages (PDF)' }] },
+];
+const year = new Date().getFullYear();
+---
+<footer class="footer dark">
+  <div class="wrap">
+    <div class="top">
+      <p class="line">Bespoke Interiors. Thoughtful Spaces. <em>Timeless Living.</em></p>
+      <div class="cols">
+        {columns.map((c) => (
+          <nav aria-label={c.title}>
+            <h2>{c.title}</h2>
+            <ul>{c.links.map((l) => <li><a class="tlink" href={l.href} target={l.href.startsWith('http') || l.href.endsWith('.pdf') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener' : undefined}>{l.label}</a></li>)}</ul>
+          </nav>
+        ))}
+      </div>
+    </div>
+    <p class="mark" data-wordmark><span class="sr-only">{site.name}</span>
+      {[...site.name].map((ch, i) => <span aria-hidden="true" style={`--i: ${i}`}>{ch === ' ' ? ' ' : ch}</span>)}
+    </p>
+    <div class="bottom">
+      <p>© {year} {site.name} · IDr. Danes C. Ganancial, PIID</p>
+      <p>Iloilo · Bacolod · Cebu · Manila</p>
+      <a class="tlink" href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-wordmark]').forEach((mark) => {
+    const fit = () => {
+      mark.style.fontSize = '100px';
+      const w = [...mark.children].reduce((s, c) => s + c.getBoundingClientRect().width, 0);
+      const room = mark.clientWidth;
+      if (w) mark.style.fontSize = `${Math.floor((100 * room) / w * 98) / 100}px`;
+    };
+    fit();
+    document.fonts?.ready.then(fit);
+    new ResizeObserver(fit).observe(mark.parentElement!);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    mark.classList.add('is-waiting');
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      mark.classList.remove('is-waiting');
+      io.disconnect();
+    }, { threshold: .3 }).observe(mark);
+  });
+</script>
+
+<style>
+  .footer { padding-top: clamp(72px, 9vw, 120px); border-top: 1px solid var(--line-dark); }
+  .top { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; }
+  .line { font-family: var(--serif); font-size: clamp(30px, 3vw, 44px); line-height: 1.15; max-width: 14ch; }
+  .line em { color: var(--gold-light); }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  h2 { font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 16px; }
+  ul { display: grid; gap: 10px; font-size: 15px; color: var(--on-dark-soft); }
+  ul a { overflow-wrap: anywhere; }
+  .mark { display: flex; justify-content: space-between; margin: clamp(56px, 8vw, 110px) 0 0; overflow: hidden; white-space: nowrap; line-height: .85; padding-top: .06em; font-family: var(--serif); font-weight: 300; font-size: 100px; color: var(--ivory); }
+  .mark span { display: inline-block; transition: translate 1s cubic-bezier(.16, 1, .3, 1), opacity .6s; transition-delay: calc(var(--i) * 40ms); }
+  .mark.is-waiting span { translate: 0 100%; opacity: 0; }
+  .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding: 28px 0 36px; margin-top: 24px; border-top: 1px solid var(--line-dark); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-soft); }
+  .bottom a { text-decoration: none; }
+  @media (max-width: 900px) { .top, .cols { grid-template-columns: 1fr; } }
+</style>

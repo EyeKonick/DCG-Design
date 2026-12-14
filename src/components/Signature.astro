@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { photo } from '../lib/photos';
+import c from '../data/content.json';
+---
+<section class="section signature paper" id="signature" aria-labelledby="sig-title">
+  <div class="wrap">
+    <div class="head-split">
+      <div class="head">
+        <p class="label" data-reveal>02 <b>/ Signature Services</b></p>
+        <h2 id="sig-title" data-split>Three ways we bring a space <em>to life</em></h2>
+      </div>
+      <p data-reveal>Full Interior Design as our flagship, DCG Bespoke for pieces made only for you, and Design &amp; Build when you want one team from first sketch to turnover.</p>
+    </div>
+
+    <ol class="cards" data-stack>
+      {c.signature.map((s, i) => (
+        <li class="card">
+          <figure class="frame pic">
+            <Image src={photo(s.photo)} alt={s.alt} widths={[700, 1100, 1600]} sizes="(max-width: 900px) 100vw, 50vw" />
+          </figure>
+          <div class="text">
+            <p class="meta"><span>{String(i + 1).padStart(2, '0')}</span>{s.tag}</p>
+            <h3>{s.name}</h3>
+            <p class="line">{s.line}</p>
+            <p class="desc">{s.text}</p>
+            <ul class="scope">{s.scope.map((x) => <li>{x}</li>)}</ul>
+            <a class="tlink go" href="#directory">Scope and pricing <Icon name="arrow" /></a>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .cards { display: grid; gap: 28px; }
+  .card { display: grid; grid-template-columns: 1.05fr 1fr; background: var(--ivory); border: 1px solid var(--stone); min-height: 560px; transform-origin: 50% 0; }
+  :global(html.js) .cards[data-stack] > .card { position: sticky; top: calc(108px + var(--i, 0) * 18px); }
+  .card { transition: border-color .4s var(--ease), box-shadow .4s var(--ease); }
+  .card:hover, .card:focus-within { border-color: var(--gold); box-shadow: 0 24px 60px rgb(29 28 26 / .08); }
+  .pic { height: 100%; min-height: 340px; }
+  .pic :global(img) { height: 100%; }
+  .text { padding: clamp(28px, 4vw, 60px); display: flex; flex-direction: column; gap: 16px; }
+  .meta { display: flex; gap: 14px; align-items: center; font-size: 11.5px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+  .meta span { color: var(--ink-soft); }
+  h3 { font-size: clamp(30px, 3vw, 46px); }
+  .line { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 1.6vw, 24px); color: var(--ink-soft); }
+  .desc { color: var(--ink-soft); max-width: 52ch; }
+  .scope { display: grid; gap: 0; margin-top: 6px; border-top: 1px solid var(--stone); }
+  .scope li { padding: 11px 0; border-bottom: 1px solid var(--stone); font-size: 15px; display: flex; gap: 14px; }
+  .scope li::before { content: ""; flex: none; width: 5px; height: 5px; margin-top: 10px; background: var(--gold); transform: rotate(45deg); }
+  .go { margin-top: auto; padding-top: 10px; align-self: flex-start; display: inline-flex; gap: 10px; align-items: center; font-size: 12px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+  .go :global(svg) { width: 18px; height: 18px; transition: transform .3s var(--ease); }
+  .go:hover :global(svg), .go:focus-visible :global(svg) { transform: translateX(4px); }
+  @media (max-width: 900px) {
+    .card { grid-template-columns: 1fr; min-height: 0; }
+    .pic { aspect-ratio: 4 / 3; min-height: 0; }
+  }
+</style>

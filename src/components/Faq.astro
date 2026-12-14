@@ -1,0 +1,40 @@
+---
+// Library FAQ skeleton (native <details>), styled for DCG.
+import c from '../data/content.json';
+---
+<section class="section faq paper" id="faq" aria-labelledby="faq-title">
+  <div class="wrap grid">
+    <div class="intro">
+      <p class="label" data-reveal>11 <b>/ Questions</b></p>
+      <h2 id="faq-title" data-split>Before you <em>begin</em></h2>
+      <p class="muted" data-reveal>Still unsure which service fits? Message us and we will point you to the right starting point.</p>
+    </div>
+    <div class="list">
+      {c.faq.map((f) => (
+        <details data-reveal>
+          <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .intro { display: grid; gap: 22px; position: sticky; top: 120px; }
+  .list { border-top: 1px solid var(--ink); }
+  details { border-bottom: 1px solid var(--stone); }
+  summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; cursor: pointer; font-family: var(--serif); font-size: clamp(22px, 1.9vw, 28px); line-height: 1.25; transition: color .3s; }
+  summary:hover, summary:focus-visible { color: var(--gold); }
+  summary::-webkit-details-marker { display: none; }
+  i { position: relative; flex: none; width: 32px; height: 32px; border: 1px solid currentColor; transition: transform .4s var(--ease); }
+  i::before, i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1px; background: currentColor; translate: -50% -50%; transition: transform .4s var(--ease); }
+  i::after { transform: rotate(90deg); }
+  details[open] i { transform: rotate(180deg); }
+  details[open] i::after { transform: rotate(0deg); }
+  details p { padding: 0 56px 26px 0; color: var(--ink-soft); max-width: 66ch; }
+  details[open] p { animation: faq-open .45s var(--ease-out); }
+  @keyframes faq-open { from { opacity: 0; transform: translateY(-8px); } }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .intro { position: static; } details p { padding-right: 0; } }
+</style>
