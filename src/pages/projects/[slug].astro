@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Gallery from '../../components/Gallery.astro';
+import Icon from '../../components/Icon.astro';
+import { photo } from '../../lib/photos';
+import { projects, isRender, type Project } from '../../lib/nav';
+import c from '../../data/content.json';
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length] } }));
+}
+interface Props { p: Project; next: Project }
+const { p, next } = Astro.props;
+---
+<Page title={p.name} description={p.summary}>
+  <header class="hero dark" data-nav-dark>
+    <div class:list={["pic", { left: p.slug === "the-anchored-horizon" }]} data-parallax="6"><Image src={photo(p.hero)} alt={p.heroAlt} widths={[800, 1400, 2000, 2400]} sizes="100vw" loading="eager" fetchpriority="high" /></div>
+    <div class="wrap crumb"><Crumbs items={[{ href: '/', label: 'Home' }, { href: '/projects', label: 'Projects' }, { label: p.name }]} /></div>
+    <div class="wrap copy">
+      <h1 data-split>{p.name}</h1>
+      <p class="tag" data-intro="2">{p.status}</p>
+    </div>
+  </header>
+
+  <section class="section story" aria-label="About this project">
+    <div class="wrap grid">
+      <dl data-reveal>{p.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <div class="txt">
+        <p class="lead" data-reveal>{p.lead}</p>
+        {p.body.map((x) => <p class="muted" data-reveal>{x}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap gal-sec" aria-labelledby="gal-title">
+    <div class="gh"><h2 id="gal-title" data-split>Through <em>the rooms</em></h2>{isRender(p) && <p class="muted">All images on this page are {p.group === 'Concept' ? 'concept visualizations' : '3D visualizations'}.</p>}</div>
+    <Gallery items={p.gallery} />
+  </section>
+
+  {p.transformations && (
+    <section class="section wrap" aria-labelledby="ba-title">
+      <h2 id="ba-title" class="bah" data-split>Before <em>and after</em></h2>
+      <ul class="ba">
+        {c.transformations.map((t) => (
+          <li data-reveal>
+            <button class="frame" type="button" data-morph data-badge="View" aria-label={`Open photo: ${t.alt}`}><Image src={photo(t.photo)} alt={t.alt} widths={[600, 1000, 1254]} sizes="(max-width: 900px) 100vw, 45vw" /></button>
+            <h3>{t.title}</h3>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="section paper areas-sec" aria-labelledby="ar-title">
+    <div class="wrap grid">
+      <h2 id="ar-title" data-split>Room <em>by room</em></h2>
+      <ul class="areas">{p.areas.map(([n, t]) => <li data-reveal><h3>{n}</h3><p class="muted">{t}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <a class="next dark" href={`/projects/${next.slug}`} data-nav-dark>
+    <Image src={photo(next.hero)} alt="" widths={[800, 1400, 2000]} sizes="100vw" />
+    <span class="wrap nc"><span>Next project</span><span class="nn">{next.name} <Icon name="arrow" strokeWidth={.8} /></span></span>
+  </a>
+</Page>
+<style>
+  .hero { position: relative; height: min(92svh, 900px); min-height: 520px; display: grid; align-items: end; overflow: hidden; isolation: isolate; }
+  .pic { position: absolute; inset: -5% 0; z-index: -2; }
+  .pic :global(img), .next :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(20 19 17 / .88), rgb(20 19 17 / .12) 50%, rgb(20 19 17 / .2) 72%, rgb(20 19 17 / .78)); }
+  .crumb { position: absolute; top: 112px; left: 0; right: 0; }
+  @media (min-width: 901px) { .pic.left :global(img) { object-position: 0 50%; } }
+  .copy { display: grid; justify-items: start; gap: 20px; padding-bottom: clamp(36px, 5vw, 72px); }
+  h1 { font-size: clamp(48px, 8vw, 128px); }
+  .tag { padding: 6px 13px; border: 1px solid var(--gold-light); color: var(--gold-light); font-size: 14px; }
+  .grid { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(36px, 6vw, 104px); align-items: start; }
+  dl { margin: 0; border-top: 1px solid var(--ink); }
+  dl div { padding: 14px 0; border-bottom: 1px solid var(--stone); }
+  dt { font-size: 14px; color: var(--ink-soft); }
+  dd { margin: 0; }
+  .txt { display: grid; gap: 22px; }
+  .lead { font-family: var(--serif); font-weight: 300; font-size: clamp(29px, 3.2vw, 50px); line-height: 1.16; margin-bottom: 12px; text-wrap: balance; }
+  .txt .muted { max-width: 66ch; font-size: clamp(17px, 1.2vw, 19px); }
+  .gal-sec { padding-bottom: var(--section); }
+  .gh { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 32px; margin-bottom: clamp(28px, 3.5vw, 52px); }
+  .bah { margin-bottom: clamp(28px, 3.5vw, 52px); }
+  .gal-sec + .section.wrap { padding-top: 0; }
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.5vw, 36px); }
+  .ba button { display: block; width: 100%; padding: 0; border: 0; aspect-ratio: 1; cursor: zoom-in; overflow: hidden; }
+  .ba button :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .ba h3 { margin-top: 16px; }
+  .areas li { display: grid; grid-template-columns: 5fr 7fr; gap: 8px 32px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #cfc4b2; }
+  .areas { border-top: 1px solid var(--ink); }
+  .next { position: relative; display: grid; align-items: end; height: clamp(320px, 50vw, 620px); overflow: hidden; isolation: isolate; text-decoration: none; }
+  .next > :global(img) { position: absolute; inset: 0; z-index: -2; transition: transform 1.4s var(--ease-out); }
+  .next::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(20 19 17 / .58); transition: background-color .5s; }
+  .next:hover > :global(img) { transform: scale(1.04); }
+  .next:hover::after { background: rgb(20 19 17 / .42); }
+  .nc { display: grid; gap: 8px; padding-bottom: clamp(32px, 5vw, 72px); }
+  .nn { display: inline-flex; align-items: center; gap: .3em; font-family: var(--serif); font-weight: 300; font-size: clamp(38px, 6vw, 92px); line-height: 1; }
+  .nn :global(svg) { flex: none; width: .7em; height: .7em; color: var(--gold-light); transition: transform .5s var(--ease); }
+  .next:hover .nn :global(svg) { transform: translateX(14px); }
+  @media (max-width: 900px) { .grid, .ba, .areas li { grid-template-columns: 1fr; } .hero { height: 78svh; } }
+</style>

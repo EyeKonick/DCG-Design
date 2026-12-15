@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Icon from '../../components/Icon.astro';
+import { photo } from '../../lib/photos';
+import { articles, projects, type Article } from '../../lib/nav';
+export function getStaticPaths() {
+  return articles.map((a, i) => ({ params: { slug: a.slug }, props: { a, more: [1, 2, 3].map((n) => articles[(i + n) % articles.length]) } }));
+}
+interface Props { a: Article; more: Article[] }
+const { a, more } = Astro.props;
+const project = 'project' in a ? projects.find((p) => p.slug === a.project) : undefined;
+---
+<Page title={a.title} description={a.summary}>
+  <article>
+    <header class="wrap top">
+      <Crumbs items={[{ href: '/', label: 'Home' }, { href: '/insights', label: 'Insights' }, { label: a.topic }]} />
+      <h1 data-split>{a.title}</h1>
+      <p class="muted" data-intro="2">By {a.author}</p>
+    </header>
+    <div class="wrap"><figure class="frame cover" data-clip="up"><Image src={photo(a.photo)} alt={a.alt} widths={[800, 1400, 2048]} sizes="94vw" loading="eager" /></figure></div>
+    <div class="body">
+      <p class="intro">{a.intro}</p>
+      {a.blocks.map((b) => 'photo' in b && b.photo ? (
+        <figure class="in"><button type="button" class="frame" data-morph data-badge="View" aria-label={`Open image: ${b.alt}`}><Image src={photo(b.photo)} alt={b.alt!} widths={[600, 1000, 1600]} sizes="(max-width: 900px) 100vw, 900px" /></button><figcaption>{b.caption}</figcaption></figure>
+      ) : (
+        <>{'h' in b && b.h && <h2>{b.h}</h2>}<p>{'p' in b ? b.p : ''}</p></>
+      ))}
+      {project && <p class="link"><a href={`/projects/${project.slug}`}>See the project: {project.name} <Icon name="arrow" strokeWidth={1.4} /></a></p>}
+    </div>
+  </article>
+  <section class="section paper" aria-labelledby="more-title">
+    <div class="wrap"><h2 id="more-title" class="mh" data-split>Keep <em>reading</em></h2><div class="grid">{more.map((x) => <ArticleCard article={x} />)}</div></div>
+  </section>
+</Page>
+<style>
+  .top { display: grid; justify-items: start; gap: 26px; padding-top: clamp(124px, 11vw, 168px); padding-bottom: clamp(36px, 4vw, 60px); }
+  h1 { font-size: clamp(40px, 5.2vw, 80px); line-height: 1.02; max-width: 19ch; text-wrap: balance; }
+  .cover { aspect-ratio: 2 / 1; overflow: hidden; }
+  .cover :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .body { width: min(100% - var(--gutter) * 2, 68ch); margin: clamp(48px, 6vw, 88px) auto var(--section); display: grid; gap: 20px; font-size: clamp(17px, 1.25vw, 19px); }
+  .intro { font-family: var(--serif); font-size: clamp(26px, 2.2vw, 34px); line-height: 1.28; margin-bottom: 14px; }
+  .body h2 { font-size: clamp(28px, 2.4vw, 37px); line-height: 1.15; margin-top: 26px; margin-bottom: -6px; }
+  .in { margin-block: 26px; }
+  .in button { display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in; }
+  .in :global(img) { width: 100%; height: auto; }
+  figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-soft); }
+  .link { margin-top: 18px; padding-top: 24px; border-top: 1px solid var(--stone); }
+  .link a { display: inline-flex; align-items: center; gap: 12px; text-underline-offset: 6px; text-decoration-color: var(--gold); }
+  .link a:hover { color: #866531; }
+  .link :global(svg) { flex: none; width: 20px; height: 20px; }
+  .mh { margin-bottom: clamp(32px, 4vw, 56px); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 44px); }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; gap: 48px; } .cover { aspect-ratio: 4 / 3; } .in { margin-inline: 0; } }
+  @media (min-width: 1000px) { .in { margin-inline: -90px; } }
+</style>

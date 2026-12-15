@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import PageHead from '../../components/PageHead.astro';
+import Icon from '../../components/Icon.astro';
+import { photo } from '../../lib/photos';
+import { categories } from '../../lib/nav';
+import c from '../../data/content.json';
+---
+<Page title="Services" description="Ten interior design services in five categories: consultation, styling, 3D visualization, FF&E, bespoke furniture, full interior design, coordination, design and build, learning and special projects.">
+  <PageHead crumbs={[{ href: '/', label: 'Home' }, { label: 'Services' }]} title="Ten services, <em>one studio</em>" intro="Start with a conversation, a single room or a complete build. Choose a service to see its full scope, who it suits and how it is priced." />
+  <div class="wrap cats">
+    {categories.map((cat) => (
+      <section class="cat" aria-label={cat.name}>
+        <h2 data-reveal>{cat.name}</h2>
+        <ul>
+          {cat.services.map((s) => (
+            <li data-reveal>
+              <a href={`/services/${s.slug}`}>
+                <span class="frame"><Image src={photo(s.photo)} alt="" widths={[300, 600]} sizes="(max-width: 700px) 100vw, 220px" /></span>
+                <span class="t"><h3>{s.name}</h3><span class="muted">{s.short}</span></span>
+                <Icon name="arrow" strokeWidth={1.2} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <section class="section paper" aria-labelledby="price-title">
+    <div class="wrap price">
+      <h2 id="price-title" data-split>How pricing <em>works</em></h2>
+      <div class="txt" data-reveal>
+        <p>Our professional fees are based on the project's scope, space requirements, design complexity, level of detail, and services involved. Tell us about your space, and we will prepare a proposal with the recommended services, scope of work and fees.</p>
+        <p class="muted">{c.pricingNote}</p>
+        <div class="docs">
+          <a href="/docs/DCG_Design_Studio_Service_Portfolio.pdf" target="_blank" rel="noopener">Service Portfolio (PDF)</a>
+          <a href="/docs/DCG_Design_Studio_Pricing_and_Service_Packages.pdf" target="_blank" rel="noopener">Pricing &amp; Service Packages (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Page>
+<style>
+  .cats { padding-bottom: var(--section); }
+  .cat { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(20px, 4vw, 64px); padding-block: clamp(32px, 4vw, 56px); border-top: 1px solid var(--ink); }
+  h2 { font-size: clamp(30px, 2.5vw, 38px); text-wrap: balance; }
+  .cat h2 { position: sticky; top: 100px; align-self: start; max-width: 14ch; hyphens: manual; overflow-wrap: normal; }
+  li + li { border-top: 1px solid var(--stone); }
+  li a { display: grid; grid-template-columns: 200px 1fr 28px; gap: clamp(18px, 2.4vw, 36px); align-items: center; padding: 22px 0; text-decoration: none; }
+  li:first-child a { padding-top: 0; }
+  .frame { aspect-ratio: 3 / 2; overflow: hidden; }
+  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
+  .t { display: grid; gap: 8px; }
+  h3 { transition: color .3s; }
+  li a > :global(svg) { width: 26px; height: 26px; color: var(--gold); transition: transform .4s var(--ease); }
+  li a:hover .frame :global(img) { transform: scale(1.06); }
+  li a:hover h3 { color: #866531; }
+  li a:hover > :global(svg) { transform: translateX(8px); }
+  .price { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 96px); }
+  .price h2 { font-size: clamp(38px, 4.4vw, 68px); }
+  .txt { display: grid; gap: 20px; max-width: 66ch; }
+  .docs { display: flex; flex-wrap: wrap; gap: 12px 32px; }
+  .docs a { text-underline-offset: 6px; text-decoration-color: var(--gold); }
+  .docs a:hover { color: #866531; }
+  @media (max-width: 900px) { .cat, .price { grid-template-columns: 1fr; } .cat h2 { position: static; max-width: none; } }
+  @media (max-width: 700px) { li a { grid-template-columns: 1fr 26px; } .frame { grid-column: 1 / -1; aspect-ratio: 2 / 1; } }
+</style>

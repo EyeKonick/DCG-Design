@@ -1,0 +1,399 @@
+[
+ {
+  "slug": "consultation",
+  "name": "DCG Consultation",
+  "category": "Design Consultancy & Creative Development",
+  "line": "Professional Guidance. Informed Design Decisions.",
+  "short": "For homeowners and clients who need professional design advice, space-planning guidance, or direction before starting a project.",
+  "desc": "A professional design consultation for individuals, homeowners, and businesses seeking expert guidance before starting a new interior project, renovation, or space improvement.",
+  "groups": [
+   {
+    "title": "Scope of services",
+    "items": [
+     "Initial client consultation and design briefing.",
+     "Assessment of existing spaces and interior conditions.",
+     "Preliminary space planning recommendations.",
+     "Design direction and aesthetic recommendations.",
+     "Color, material, and finish guidance.",
+     "Furniture layout and space optimization advice.",
+     "Preliminary renovation and improvement recommendations.",
+     "Design feasibility and project considerations.",
+     "Preliminary budget and project scope guidance.",
+     "Professional recommendations for the next stages of design."
+    ]
+   }
+  ],
+  "ideal": "Clients who need professional interior design advice before committing to a complete design or renovation project.",
+  "note": "",
+  "price": "Quotation upon inquiry, based on consultation scope and duration.",
+  "photo": "studio/sketch-lobby",
+  "alt": "Hand-drawn watercolor perspective of an office lobby with a living wall and timber slats",
+  "caption": "Hand-drawn perspective, hybrid-agile office proposal",
+  "project": "life-s-a-peachy"
+ },
+ {
+  "slug": "design-styling",
+  "name": "DCG Design Styling",
+  "category": "Design Consultancy & Creative Development",
+  "line": "The Art of Curating Beautiful Spaces.",
+  "short": "For clients looking to refresh, refine, or elevate an existing space through furniture arrangement, color coordination, accessories, and finishing touches.",
+  "desc": "A specialized service focused on enhancing the character, atmosphere, and visual identity of existing interiors through thoughtful furniture arrangement, decorative selections, material combinations, and curated details.",
+  "groups": [
+   {
+    "title": "Scope of services",
+    "items": [
+     "Interior styling assessment and consultation.",
+     "Furniture arrangement and spatial refinement.",
+     "Color and texture coordination.",
+     "Selection of decorative accessories and artwork.",
+     "Styling of shelves, consoles, coffee tables, and display areas.",
+     "Selection of rugs, curtains, cushions, and soft furnishings.",
+     "Lighting and ambiance enhancement.",
+     "Styling recommendations for existing furniture.",
+     "Decorative sourcing and shopping assistance.",
+     "Final styling, placement, and finishing touches."
+    ]
+   }
+  ],
+  "ideal": "Homeowners, condominium residents, property owners, hospitality establishments, and clients refreshing interiors without major renovation work.",
+  "note": "",
+  "price": "Quotation based on the area and styling requirements.",
+  "photo": "palladium/dcg-133",
+  "alt": "Terracotta tableware on a dark walnut table in warm sunlight",
+  "caption": "The Palladium Condo",
+  "project": "the-palladium-condo"
+ },
+ {
+  "slug": "3d-visualization",
+  "name": "DCG 3D Visualization",
+  "category": "Design Consultancy & Creative Development",
+  "line": "See the Possibilities Before They Become Reality.",
+  "short": "For clients who want to visualize their proposed interiors through realistic 3D perspectives before implementation.",
+  "desc": "Professional 3D visualization services that translate design concepts, spatial arrangements, and material selections into realistic visual presentations. We help clients understand the proposed design before implementation.",
+  "groups": [
+   {
+    "title": "Scope of services",
+    "items": [
+     "3D interior modeling and spatial development.",
+     "Photorealistic interior renderings.",
+     "3D perspectives and camera views.",
+     "Material, color, and finish visualization.",
+     "Furniture and lighting visualization.",
+     "Proposed interior atmosphere and ambiance.",
+     "Design presentation boards.",
+     "Conceptual visualization for residential and commercial spaces.",
+     "Design revisions based on the agreed scope.",
+     "Visual presentations for client approval and project development."
+    ]
+   }
+  ],
+  "ideal": "Homeowners, property developers, architects, contractors, and businesses requiring professional visual presentations.",
+  "note": "3D visualization may be commissioned independently or incorporated into a complete interior design package.",
+  "price": "Based on the number of spaces, views, design details, and revisions required.",
+  "photo": "scandinavian/sunlit-oak-and-marble-living-room",
+  "alt": "3D visualization of an oak and marble living room open to the garden",
+  "caption": "3D visualization, Scandinavian Home",
+  "project": "scandinavian-home"
+ },
+ {
+  "slug": "ffe",
+  "name": "DCG FF&E",
+  "category": "Furniture, FF&E & Bespoke Solutions",
+  "line": "Furniture, Furnishings & Equipment Selection.",
+  "short": "Professional assistance with furniture, furnishings, equipment, lighting, materials, finishes, and product selection.",
+  "desc": "A specialized service dedicated to the selection, specification, sourcing, and coordination of furniture, furnishings, fixtures, and equipment to achieve a cohesive and functional interior environment. Selections consider aesthetics, ergonomics, durability, material quality, functionality, and budget.",
+  "groups": [
+   {
+    "title": "Selection",
+    "items": [
+     "Furniture and equipment selection.",
+     "Decorative lighting and fixtures.",
+     "Window treatments and soft furnishings.",
+     "Rugs, carpets, and decorative accessories.",
+     "Artwork and interior accents.",
+     "Material and finish coordination."
+    ]
+   },
+   {
+    "title": "Specification",
+    "items": [
+     "Furniture specifications and schedules.",
+     "Product dimensions and technical information.",
+     "Material, fabric, and finish specifications.",
+     "Product references and manufacturer details.",
+     "FF&E schedules and documentation."
+    ]
+   },
+   {
+    "title": "Sourcing",
+    "items": [
+     "Supplier and manufacturer research.",
+     "Local and international product sourcing.",
+     "Product comparison and evaluation.",
+     "Alternative selections based on budget and availability.",
+     "Sample and finish coordination."
+    ]
+   },
+   {
+    "title": "Procurement coordination",
+    "items": [
+     "Preparation of procurement lists.",
+     "Quotation and supplier coordination.",
+     "Order monitoring and delivery coordination.",
+     "Product and specification verification.",
+     "Coordination of furniture installation and placement."
+    ]
+   }
+  ],
+  "ideal": "Residential, hospitality, office, commercial, and institutional projects requiring coordinated furnishings and equipment.",
+  "note": "",
+  "price": "Based on the project scope and level of sourcing and procurement coordination.",
+  "photo": "palladium/dcg-127",
+  "alt": "Leather lounge seating around a fluted black coffee table",
+  "caption": "The Palladium Condo",
+  "project": "the-palladium-condo"
+ },
+ {
+  "slug": "bespoke-furniture-millwork",
+  "name": "DCG Bespoke Furniture & Custom Millwork",
+  "category": "Furniture, FF&E & Bespoke Solutions",
+  "line": "Designed with Intention. Made with Distinction.",
+  "short": "Made-to-order furniture, modular kitchens, wardrobes, cabinetry, and custom-built interior elements designed around your space and lifestyle.",
+  "desc": "A customized design service that transforms individual requirements into distinctive furniture pieces and architectural interior elements. DCG Bespoke emphasizes personalization, thoughtful detailing, material selection, functionality, and collaboration with carefully selected local fabricators and specialist suppliers.",
+  "groups": [
+   {
+    "title": "Bespoke furniture design",
+    "items": [
+     "Furniture concept development and design direction.",
+     "Custom furniture design and detailing.",
+     "Furniture dimensions and ergonomic considerations.",
+     "Material, upholstery, and finish selection.",
+     "Technical drawings and fabrication details.",
+     "Prototype or made-to-order pilot development, where applicable.",
+     "Coordination with vetted local furniture fabricators.",
+     "Fabrication review and design quality coordination.",
+     "Final furniture placement and installation coordination.",
+     "Examples: sofas and lounge seating; dining tables and chairs; accent chairs and occasional tables; beds and bedroom furniture; consoles, sideboards, display units, and custom shelving."
+    ]
+   },
+   {
+    "title": "Modular kitchen & custom millwork",
+    "items": [
+     "Modular kitchen planning and layout development.",
+     "Custom kitchen cabinet design.",
+     "Wardrobes and walk-in closets.",
+     "Built-in storage systems.",
+     "Custom vanities and bathroom cabinetry.",
+     "Display cabinets and entertainment units.",
+     "Architectural wall panels and decorative millwork.",
+     "Cabinet material, finish, and hardware selection.",
+     "Drawer systems and storage accessory specifications.",
+     "Integrated lighting and electrical coordination.",
+     "Technical drawings and fabrication details.",
+     "Fabricator and supplier coordination.",
+     "Installation and detailing reviews."
+    ]
+   }
+  ],
+  "ideal": "Clients seeking unique furniture, personalized cabinetry, custom kitchens, and made-to-measure interior solutions.",
+  "note": "Fabrication, prototypes, material purchases, delivery, and installation are quoted according to the approved design and project requirements.",
+  "price": "Individually quoted based on design, dimensions, materials, finishes, hardware, and fabrication requirements.",
+  "photo": "palladium/dcg-214",
+  "alt": "Book-matched wood wardrobe doors with long black handles",
+  "caption": "The Palladium Condo",
+  "project": "the-palladium-condo"
+ },
+ {
+  "slug": "full-interior-design",
+  "name": "DCG Full Interior Design Service",
+  "category": "Professional Interior Design",
+  "line": "From Vision to a Fully Developed Design.",
+  "short": "Our comprehensive design service, covering design conceptualization, space planning, technical drawings, material specifications, 3D visualization, and design development.",
+  "desc": "Our comprehensive interior design service provides a complete professional design process, from understanding the client's requirements to developing a coordinated and technically documented interior design solution. Each project reflects the client's personality, lifestyle, functional requirements, and aspirations.",
+  "groups": [
+   {
+    "title": "Scope of services",
+    "items": [
+     "Client briefing and project programming.",
+     "Site assessment and existing-condition documentation.",
+     "Space planning and functional zoning.",
+     "Interior design concept development.",
+     "Design direction, mood boards, and material palettes.",
+     "Furniture layout and spatial planning.",
+     "2D floor plans, elevations, and sections.",
+     "Interior construction and detail drawings.",
+     "Reflected ceiling and lighting design coordination.",
+     "Finish and material specifications.",
+     "Furniture, Fixtures & Equipment (FF&E) schedules.",
+     "3D modeling and interior visualizations.",
+     "Design presentations and client approval.",
+     "Design revisions and design development.",
+     "Technical documentation for implementation."
+    ]
+   }
+  ],
+  "ideal": "New residential interiors, luxury homes, condominiums, commercial establishments, offices, hospitality spaces, and major renovation projects.",
+  "note": "",
+  "price": "Project-based professional fee, determined by the scope and complexity of the project.",
+  "photo": "palladium/dcg-91",
+  "alt": "Living room with taupe leather sofas, mirrored wall and city view",
+  "caption": "The Palladium Condo",
+  "project": "the-palladium-condo"
+ },
+ {
+  "slug": "project-site-coordination",
+  "name": "Project & Site Coordination / Project Management",
+  "category": "Project Implementation",
+  "line": "Protecting the Design Vision Through Implementation.",
+  "short": "Design-related coordination and implementation support to help maintain the integrity of the approved design throughout the project.",
+  "desc": "A professional coordination service that helps ensure the approved interior design intent is properly communicated, interpreted, and considered throughout implementation. We provide design guidance and coordination between clients, contractors, suppliers, and other project professionals.",
+  "groups": [
+   {
+    "title": "Scope of services",
+    "items": [
+     "Review and coordination of approved design documents.",
+     "Design intent clarification and interpretation.",
+     "Coordination with contractors and specialist suppliers.",
+     "Material and finish guidance.",
+     "Review of material samples and proposed substitutions.",
+     "Scheduled site visits and design reviews.",
+     "Monitoring of design-related implementation concerns.",
+     "Identification and communication of design discrepancies.",
+     "Coordination of design-related revisions and changes.",
+     "Furniture and equipment installation coordination.",
+     "Progress documentation and client updates.",
+     "Final design review and handover coordination."
+    ]
+   }
+  ],
+  "ideal": "Clients with an approved interior design who require professional guidance and coordination during construction, renovation, or installation.",
+  "note": "The scope of site supervision, project management, cost control, and contractor administration will be defined separately according to the agreed engagement.",
+  "price": "Based on project duration, site requirements, and agreed responsibilities.",
+  "photo": "studio/plans-roll",
+  "alt": "Hand holding a thick roll of printed plans on a work table",
+  "caption": "Project documents",
+  "project": "the-anchored-horizon"
+ },
+ {
+  "slug": "design-build",
+  "name": "DCG Design & Build",
+  "category": "Project Implementation",
+  "line": "One Coordinated Vision. From Design to Reality.",
+  "short": "An integrated design and implementation service for selected residential and commercial projects.",
+  "desc": "An integrated service combining interior design and project execution through coordinated design professionals, contractors, fabricators, and suppliers. From design conceptualization to construction, installation, and turnover, DCG works to translate the approved design into a completed interior environment.",
+  "groups": [
+   {
+    "title": "Scope of services",
+    "items": [
+     "Initial consultation and project assessment.",
+     "Space planning and interior design development.",
+     "Technical drawings and construction documentation.",
+     "Material and finish specifications.",
+     "Project costing and budget preparation.",
+     "Construction and renovation coordination.",
+     "Contractor and specialist trade coordination.",
+     "Procurement and supplier coordination.",
+     "Custom furniture and millwork fabrication.",
+     "Site progress monitoring.",
+     "Installation and finishing coordination.",
+     "Design quality reviews.",
+     "Project completion assessment and turnover."
+    ]
+   }
+  ],
+  "ideal": "Residential renovations, new home interiors, condominium fit-outs, commercial spaces, office interiors, and complete interior transformations.",
+  "note": "Construction execution, contractual responsibilities, permits, warranties, payment arrangements, and project deliverables will be covered by the applicable project agreement and qualified project partners.",
+  "price": "Customized project quotation following design assessment, scope definition, and budget planning.",
+  "photo": "peachy/luxury-dining-bar-with-golden-tableware",
+  "alt": "Dining nook with wood-slat ceiling, wine display shelves and orange banquette",
+  "caption": "Life's a Peachy",
+  "project": "life-s-a-peachy"
+ },
+ {
+  "slug": "dcg-learning",
+  "name": "DCG Learning",
+  "category": "Creative & Educational Services",
+  "line": "Sharing Knowledge. Inspiring Better Design Decisions.",
+  "short": "Educational workshops, design resources, renovation guides, and digital learning materials.",
+  "desc": "An educational initiative dedicated to making interior design knowledge, practical guidance, and creative resources more accessible to homeowners, aspiring designers, and individuals interested in improving their spaces.",
+  "groups": [
+   {
+    "title": "Workshops & learning sessions",
+    "items": [
+     "Interior design fundamentals.",
+     "Understanding space planning and functionality.",
+     "Color, materials, and finish selection.",
+     "Home styling and decoration.",
+     "Renovation planning and preparation.",
+     "Understanding furniture and FF&E.",
+     "Design appreciation and professional practice."
+    ]
+   },
+   {
+    "title": "Renovation guides",
+    "items": [
+     "Home renovation preparation guides.",
+     "Practical budgeting and planning resources.",
+     "Homeowner checklists.",
+     "Material selection guides.",
+     "Contractor coordination guides.",
+     "Interior design process guides."
+    ]
+   },
+   {
+    "title": "Digital resources",
+    "items": [
+     "Downloadable design guides and e-books.",
+     "Digital design templates and worksheets.",
+     "Space planning resources.",
+     "Interior styling guides.",
+     "Educational videos and online learning materials.",
+     "Curated design references and resources."
+    ]
+   }
+  ],
+  "ideal": "Homeowners, aspiring interior designers, students, design enthusiasts, and individuals seeking informed design decisions.",
+  "note": "",
+  "price": "Varies according to the program, format, and learning materials offered.",
+  "photo": "peachy/architectural-material-mood-board",
+  "alt": "Material board with wood-grain cladding, stone, marble and peach finish samples",
+  "caption": "Material board, Life's a Peachy",
+  "project": "life-s-a-peachy"
+ },
+ {
+  "slug": "special-projects",
+  "name": "DCG Special Projects",
+  "category": "Creative & Educational Services",
+  "line": "Creative Design Beyond Conventional Spaces.",
+  "short": "Creative spatial projects, including event styling, exhibitions, retail displays, stage environments, and special installations.",
+  "desc": "A creative design service for temporary, experiential, commercial, and exhibition environments that require thoughtful visual presentation, spatial storytelling, and distinctive creative direction.",
+  "groups": [
+   {
+    "title": "Scope of services",
+    "items": [
+     "Event styling and spatial conceptualization.",
+     "Corporate and private event design.",
+     "Exhibition and exhibit design.",
+     "Museum and gallery display concepts.",
+     "Retail window displays.",
+     "Visual merchandising and product presentation.",
+     "Stage and backdrop design.",
+     "Set and environment design.",
+     "Themed installations and decorative environments.",
+     "Spatial branding and visual storytelling.",
+     "Props, furniture, and display element selection.",
+     "Lighting and decorative coordination.",
+     "Fabrication and installation coordination.",
+     "Event setup and styling supervision."
+    ]
+   }
+  ],
+  "ideal": "Corporate organizations, event planners, retail brands, exhibitors, galleries, institutions, product launches, and private clients seeking creative spatial experiences.",
+  "note": "",
+  "price": "Customized quotation based on creative direction, production requirements, materials, and installation scope.",
+  "photo": "thesis/lounge",
+  "alt": "Visualization of a lounge with a green stone mosaic wall and tufted seating",
+  "caption": "Thesis concept, 2012",
+  "project": "proxemics-and-cubism"
+ }
+]

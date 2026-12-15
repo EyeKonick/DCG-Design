@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '../lib/photos';
+import c from '../data/content.json';
+const v = c.values;
+---
+<section class="dark" id="values" data-nav-dark aria-labelledby="val-title">
+  <div class="band" aria-hidden="false">
+    <div class="frame band-pic" data-zoom-out>
+      <Image src={photo(v.photo)} alt={v.alt} widths={[900, 1600, 2400]} sizes="100vw" />
+    </div>
+    <div class="band-copy wrap">
+      <h2 id="val-title" data-split>{v.title}</h2>
+    </div>
+  </div>
+
+  <div class="section wrap values">
+    <p class="lede intro" data-reveal>{v.intro}</p>
+    <ul class="vlist">
+      {v.items.map((x) => (
+        <li data-reveal>
+          <h3>{x.name}</h3>
+          <p class="muted">{x.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .band { position: relative; height: clamp(420px, 78vh, 820px); overflow: hidden; }
+  .band-pic { position: absolute; inset: 0; }
+  .band-pic :global(img) { height: 100%; }
+  .band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(29 28 26 / .9), rgb(29 28 26 / .1) 60%); pointer-events: none; }
+  .band-copy { position: absolute; left: 0; right: 0; bottom: clamp(32px, 6vw, 80px); z-index: 1; display: grid; gap: 20px; }
+  .band-copy h2 { font-size: clamp(40px, 5.6vw, 92px); max-width: 14ch; }
+
+  .values { display: grid; gap: clamp(40px, 6vw, 80px); }
+  .intro { max-width: 60ch; font-size: clamp(18px, 1.5vw, 22px); }
+  .vlist { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-dark); }
+  .vlist li { padding: 32px 32px 0 0; display: grid; gap: 14px; align-content: start; }
+  .vlist li + li { padding-left: 32px; border-left: 1px solid var(--line-dark); }
+  .vlist h3 { font-size: clamp(30px, 2.8vw, 42px); }
+
+  @media (max-width: 900px) {
+    .vlist { grid-template-columns: 1fr; }
+    .vlist li, .vlist li + li { padding: 28px 0; border-left: 0; border-bottom: 1px solid var(--line-dark); }
+  }
+</style>

@@ -77,6 +77,14 @@ Owner said: follow the client's guide, skip the canvas, make it modern and aesth
 13. **Start a Project** (charcoal, lamp): headline, what to tell us (the guide's inquiry fields), contact list, hours, PDFs to download.
 14. **Footer**: huge "DCG Design Studio" wordmark, supporting line, socials.
 
+## Pages (Revision 1, replaces the one-page order above)
+Every page uses `src/layouts/Page.astro`: header, content, charcoal contact band, footer. Inside pages open with a path line (`Crumbs`) and a large h1 (`PageHead`), project pages with a full-bleed photo.
+- **Dropdowns:** solid ivory panel, 1px stone border, radius 0, serif links, small `gold-deep` group names. Opens on hover, the arrow button or the keyboard; Escape closes. Full menu below 1100px with "+" groups.
+- **Gallery:** justified rows, photos keep their own shape, tap to enlarge.
+- **No numbered chapter labels.** Numbers stay only on real sequences (the four process steps).
+- **Added colors:** `gold-deep` #866531 for small gold text and hovers on ivory (passes contrast); #cfc4b2 for hairlines on `paper`.
+- Captions and tags 13–15px; article text 17–19px in a 68ch column.
+
 ## Motion
 Base: hero intro, `data-reveal`, `data-split` on h2s, hovers everywhere.
 Picks: Hero photo lamp, Film grain on hero (5%), Header over dark, Scroll-lit text (statement), Count-up (credentials), Stacking cards (signature services, desktop), Clip reveal (capabilities), Cursor badge + Morph lightbox (projects), Zoom lens (material board), Zoom-out band (philosophy), Line grow (process), Lamp gfx (contact).

@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '../lib/photos';
+import { isRender, type Project } from '../lib/nav';
+interface Props { project: Project; level?: 'h2' | 'h3'; sizes?: string }
+const { project: p, level: H = 'h3', sizes = '(max-width: 900px) 100vw, 48vw' } = Astro.props;
+---
+<a class="card" href={`/projects/${p.slug}`} data-badge="View">
+  <figure class="frame"><Image src={photo(p.cover)} alt={p.alt} widths={[600, 1000, 1600]} sizes={sizes} /></figure>
+  <div class="row"><H>{p.name}</H><span class:list={['tag', { concept: isRender(p) }]}>{p.status}</span></div>
+  <p class="muted">{p.summary}</p>
+</a>
+<style>
+  .card { display: grid; gap: 12px; align-content: start; text-decoration: none; }
+  .frame { aspect-ratio: 4 / 3; margin-bottom: 8px; overflow: hidden; }
+  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .card:hover .frame :global(img), .card:focus-visible .frame :global(img) { transform: scale(1.04); }
+  .row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
+  h2, h3 { font-size: clamp(30px, 2.8vw, 42px); transition: color .3s; }
+  .card:hover :is(h2, h3) { color: #866531; }
+  .tag { padding: 4px 10px; border: 1px solid currentColor; font-size: 13px; color: #866531; }
+  .tag.concept { color: var(--ink-soft); border-style: dashed; }
+  .muted { max-width: 52ch; }
+</style>

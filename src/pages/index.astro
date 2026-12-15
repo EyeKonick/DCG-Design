@@ -1,62 +1,43 @@
 ---
-import { Image } from 'astro:assets';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
+import Page from '../layouts/Page.astro';
 import Hero from '../components/Hero.astro';
 import Studio from '../components/Studio.astro';
 import Signature from '../components/Signature.astro';
-import Capabilities from '../components/Capabilities.astro';
-import Projects from '../components/Projects.astro';
-import Materials from '../components/Materials.astro';
-import Principal from '../components/Principal.astro';
-import Process from '../components/Process.astro';
-import Directory from '../components/Directory.astro';
-import Reviews from '../components/Reviews.astro';
-import Faq from '../components/Faq.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
-import logo from '../assets/logo/logo.jpeg';
-import { getSite, primaryContact } from '../lib/site';
-const site = await getSite();
-const contact = primaryContact(site);
-const links = [
-  { href: '#studio', label: 'Studio' },
-  { href: '#signature', label: 'Services' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#process', label: 'Process' },
-  { href: '#faq', label: 'FAQ' },
-];
+import ProjectCard from '../components/ProjectCard.astro';
+import Values from '../components/Values.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { projects, articles } from '../lib/nav';
+const featured = ['the-palladium-condo', 'the-anchored-horizon', 'life-s-a-peachy', 'scandinavian-home'].map((s) => projects.find((p) => p.slug === s)!);
 ---
-<BaseLayout>
-  <Header links={links} cta={{ href: contact?.href ?? '#contact', label: 'Start a Project' }}>
-    <Fragment slot="brand"><Image class="logo" src={logo} alt="" width={92} height={92} loading="eager" /><span class="word">DCG Design Studio</span></Fragment>
-    <Fragment slot="brand-menu"><Image class="logo" src={logo} alt="" width={92} height={92} /><span class="word">DCG Design Studio</span></Fragment>
-    <Fragment slot="menu-meta"><a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>{site.phone}</a><a href={`mailto:${site.email}`}>{site.email}</a><span>Iloilo · Bacolod · Cebu · Manila</span></Fragment>
-  </Header>
-  <main id="main">
-    <Hero />
-    <Studio />
-    <Signature />
-    <Capabilities />
-    <Projects />
-    <Materials />
-    <Principal />
-    <Process />
-    <Directory />
-    <Reviews />
-    <Faq />
-    <Contact />
-  </main>
-  <Footer />
-</BaseLayout>
-
-<style is:global>
-  .site-header .logo { width: 46px; height: 46px; }
-  .site-header .word { font-family: var(--serif); font-size: 21px; letter-spacing: .02em; white-space: nowrap; }
-  @media (max-width: 480px) { .site-header .word { display: none; } }
+<Page>
+  <Hero />
+  <Studio />
+  <Signature />
+  <section class="section" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="head-split">
+        <div class="head"><h2 id="work-title" data-split>Spaces shaped <em>with purpose</em></h2></div>
+        <p data-reveal>Finished homes and condominiums, and designs shown as 3D visualizations while they are being built. <a class="more" href="/projects">See all projects</a></p>
+      </div>
+      <div class="work">{featured.map((p) => <div data-reveal><ProjectCard project={p} /></div>)}</div>
+    </div>
+  </section>
+  <Values />
+  <section class="section" aria-labelledby="ins-title">
+    <div class="wrap">
+      <div class="head-split">
+        <div class="head"><h2 id="ins-title" data-split>From the <em>design desk</em></h2></div>
+        <p data-reveal>Short reads on how design works, what to prepare and what to ask. <a class="more" href="/insights">See all insights</a></p>
+      </div>
+      <div class="reads">{articles.slice(0, 3).map((a) => <div data-reveal><ArticleCard article={a} /></div>)}</div>
+    </div>
+  </section>
+</Page>
+<style>
+  .work { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 5vw, 80px) clamp(24px, 3vw, 48px); }
+  .work > :nth-child(even) { margin-top: clamp(0px, 7vw, 112px); }
+  .reads { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 44px); }
+  .more { display: inline-block; color: var(--ink); text-underline-offset: 5px; text-decoration-color: var(--gold); }
+  .more:hover { color: #866531; }
+  @media (max-width: 900px) { .work, .reads { grid-template-columns: 1fr; } .work > :nth-child(even) { margin-top: 0; } }
 </style>
-
-<script>
-  import { initMotion } from '../motion/motion';
-  initMotion();
-</script>

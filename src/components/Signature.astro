@@ -8,29 +8,28 @@ import c from '../data/content.json';
   <div class="wrap">
     <div class="head-split">
       <div class="head">
-        <p class="label" data-reveal>02 <b>/ Signature Services</b></p>
         <h2 id="sig-title" data-split>Three ways we bring a space <em>to life</em></h2>
       </div>
       <p data-reveal>Full Interior Design as our flagship, DCG Bespoke for pieces made only for you, and Design &amp; Build when you want one team from first sketch to turnover.</p>
     </div>
 
     <ol class="cards" data-stack>
-      {c.signature.map((s, i) => (
+      {c.signature.map((s) => (
         <li class="card">
           <figure class="frame pic">
             <Image src={photo(s.photo)} alt={s.alt} widths={[700, 1100, 1600]} sizes="(max-width: 900px) 100vw, 50vw" />
           </figure>
           <div class="text">
-            <p class="meta"><span>{String(i + 1).padStart(2, '0')}</span>{s.tag}</p>
             <h3>{s.name}</h3>
             <p class="line">{s.line}</p>
             <p class="desc">{s.text}</p>
             <ul class="scope">{s.scope.map((x) => <li>{x}</li>)}</ul>
-            <a class="tlink go" href="#directory">Scope and pricing <Icon name="arrow" /></a>
+            <a class="tlink go" href={`/services/${s.slug}`}>Full scope and pricing <Icon name="arrow" /></a>
           </div>
         </li>
       ))}
     </ol>
+    <p class="rest" data-reveal>Seven more services cover consultation, styling, 3D, sourcing, site coordination, learning and special projects. <a href="/services">See all services</a></p>
   </div>
 </section>
 
@@ -43,8 +42,9 @@ import c from '../data/content.json';
   .pic { height: 100%; min-height: 340px; }
   .pic :global(img) { height: 100%; }
   .text { padding: clamp(28px, 4vw, 60px); display: flex; flex-direction: column; gap: 16px; }
-  .meta { display: flex; gap: 14px; align-items: center; font-size: 11.5px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
-  .meta span { color: var(--ink-soft); }
+  .rest { margin-top: 48px; color: var(--ink-soft); max-width: 62ch; }
+  .rest a { color: var(--ink); text-underline-offset: 5px; text-decoration-color: var(--gold); }
+  .rest a:hover { color: #866531; }
   h3 { font-size: clamp(30px, 3vw, 46px); }
   .line { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 1.6vw, 24px); color: var(--ink-soft); }
   .desc { color: var(--ink-soft); max-width: 52ch; }

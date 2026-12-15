@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { photo } from '../../lib/photos';
+import { services, projects, type Service } from '../../lib/nav';
+export function getStaticPaths() {
+  return services.map((s, i) => ({ params: { slug: s.slug }, props: { s, prev: services[(i + services.length - 1) % services.length], next: services[(i + 1) % services.length] } }));
+}
+interface Props { s: Service; prev: Service; next: Service }
+const { s, prev, next } = Astro.props;
+const project = projects.find((p) => p.slug === s.project)!;
+---
+<Page title={s.name} description={s.short}>
+  <header class="top wrap">
+    <div class="copy">
+      <Crumbs items={[{ href: '/', label: 'Home' }, { href: '/services', label: 'Services' }, { label: s.name }]} />
+      <h1 data-split>{s.name}</h1>
+      <p class="line" data-intro="2">{s.line}</p>
+      <p class="muted" data-intro="3">{s.desc}</p>
+      <div data-intro="4"><a class="btn btn-primary btn-sweep" href="/contact">Request a Quotation <Icon name="arrow" /></a></div>
+    </div>
+    <figure data-clip="up">
+      <div class="frame"><Image src={photo(s.photo)} alt={s.alt} widths={[600, 1000, 1600]} sizes="(max-width: 900px) 100vw, 44vw" loading="eager" /></div>
+      <figcaption>{s.caption}</figcaption>
+    </figure>
+  </header>
+
+  <section class="section paper" aria-labelledby="scope-title">
+    <div class="wrap scope">
+      <div class="main">
+        <h2 id="scope-title" data-split>What is <em>included</em></h2>
+        {s.groups.map((g) => (
+          <div class="grp">
+            {s.groups.length > 1 && <h3>{g.title}</h3>}
+            <ul data-reveal>{g.items.map((x) => <li class:list={{ long: x.length > 110 }}>{x.replace(/\.$/, '')}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <aside data-reveal>
+        <h3>Ideal for</h3><p>{s.ideal}</p>
+        <h3>Pricing</h3><p>{s.price}</p>
+        {s.note && <p class="muted small">{s.note}</p>}
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="see-title">
+    <a class="see wrap" href={`/projects/${project.slug}`} data-badge="View">
+      <span class="frame"><Image src={photo(project.hero)} alt={project.heroAlt} widths={[700, 1200, 1800]} sizes="(max-width: 900px) 100vw, 58vw" /></span>
+      <span class="st"><h2 id="see-title">See our work in <em>{project.name}</em></h2><span class="muted">{project.summary}</span><span class="go">View project <Icon name="arrow" strokeWidth={1.4} /></span></span>
+    </a>
+  </section>
+
+  <nav class="pn wrap" aria-label="More services">
+    <a href={`/services/${prev.slug}`}><span>Previous service</span><b>{prev.name}</b></a>
+    <a href={`/services/${next.slug}`}><span>Next service</span><b>{next.name}</b></a>
+  </nav>
+</Page>
+<style>
+  .top { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 5vw, 88px); align-items: center; padding-top: clamp(116px, 10vw, 150px); padding-bottom: clamp(64px, 7vw, 104px); }
+  .copy { display: grid; gap: 26px; }
+  h1 { font-size: clamp(42px, 5.2vw, 82px); line-height: 1; text-wrap: balance; }
+  .line { font-family: var(--serif); font-style: italic; font-size: clamp(23px, 2vw, 31px); line-height: 1.25; color: #866531; }
+  .copy .muted { max-width: 60ch; }
+  .top .frame { aspect-ratio: 4 / 5; overflow: hidden; }
+  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  figcaption { margin-top: 12px; font-size: 14px; color: var(--ink-soft); }
+  .scope { display: grid; grid-template-columns: 8fr 4fr; gap: clamp(40px, 6vw, 104px); align-items: start; }
+  .grp { margin-top: 44px; }
+  .grp h3 { margin-bottom: 16px; }
+  .grp ul { columns: 2; column-gap: 48px; border-top: 1px solid var(--ink); }
+  .grp li { break-inside: avoid; padding: 13px 0; border-bottom: 1px solid #cfc4b2; line-height: 1.5; }
+  aside { position: sticky; top: 108px; display: grid; gap: 10px; padding: 32px; background: var(--ivory); border: 1px solid var(--stone); }
+  aside h3 { font-size: 27px; }
+  aside p + h3 { margin-top: 18px; }
+  .small { font-size: 15px; padding-top: 16px; border-top: 1px solid var(--stone); margin-top: 8px; }
+  .see { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(28px, 5vw, 80px); align-items: center; text-decoration: none; }
+  .see .frame { aspect-ratio: 16 / 10; overflow: hidden; }
+  .see .frame :global(img) { transition: transform 1.2s var(--ease-out); }
+  .see:hover .frame :global(img) { transform: scale(1.04); }
+  .st { display: grid; gap: 20px; }
+  .st h2 { font-size: clamp(34px, 3.8vw, 58px); }
+  .go { display: inline-flex; align-items: center; gap: 12px; }
+  .go :global(svg) { width: 20px; height: 20px; color: var(--gold); transition: transform .4s var(--ease); }
+  .see:hover .go :global(svg) { transform: translateX(8px); }
+  .pn { display: grid; grid-template-columns: 1fr 1fr; padding-bottom: clamp(56px, 6vw, 88px); }
+  .pn a { display: grid; gap: 6px; padding: 28px 0; border-top: 1px solid var(--ink); text-decoration: none; transition: color .3s; }
+  .pn a + a { text-align: right; padding-left: 24px; }
+  .pn a:hover { color: #866531; }
+  .pn span { font-size: 14px; color: var(--ink-soft); }
+  .pn b { font-family: var(--serif); font-weight: 300; font-size: clamp(22px, 2.2vw, 34px); line-height: 1.15; }
+  @media (max-width: 900px) { .top, .scope, .see { grid-template-columns: 1fr; } aside { position: static; padding: 24px; } .top .frame { aspect-ratio: 4 / 3; } }
+  @media (max-width: 600px) { .grp ul { columns: 1; } }
+</style>

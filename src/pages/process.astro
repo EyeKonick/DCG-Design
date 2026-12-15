@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import PageHead from '../components/PageHead.astro';
+import Process from '../components/Process.astro';
+import Faq from '../components/Faq.astro';
+import { photo } from '../lib/photos';
+import c from '../data/content.json';
+---
+<Page title="Our Process" description="How DCG Design Studio works: discover, develop, coordinate, realise. The three design phases, what you receive in each, and common questions.">
+  <PageHead crumbs={[{ href: '/', label: 'Home' }, { label: 'Our Process' }]} title="From first idea to <em>finished space</em>" intro="You should always know what happens next, what you are deciding and what you will receive." />
+  <Process />
+  <section class="section dark" data-nav-dark aria-labelledby="ph-title">
+    <div class="wrap">
+      <div class="head-split">
+        <div class="head"><h2 id="ph-title" data-split>What you receive <em>in each phase</em></h2></div>
+        <p class="muted" data-reveal>Design work moves through three phases. Each one starts only after you approve the one before it.</p>
+      </div>
+      <div class="ph">
+        <figure data-reveal>
+          <button class="frame" type="button" data-morph data-badge="View" aria-label="Open drawing: kitchen elevations"><Image src={photo('studio/kitchen-drawings')} alt="Kitchen elevation drawings with dimensions, laminate and quartz samples and a small rendering" widths={[700, 1200, 1997]} sizes="(max-width: 900px) 100vw, 48vw" /></button>
+          <figcaption>Working drawings for a modular kitchen</figcaption>
+        </figure>
+        <ol>
+          {c.phases.map((p) => <li data-reveal><h3>{p.name}</h3><p>{p.text}</p><p class="muted"><b>You receive:</b> {p.out}.</p></li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+  <Faq />
+</Page>
+<style>
+  .ph { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  figure { position: sticky; top: 110px; }
+  button { display: block; width: 100%; padding: 14px; border: 0; background: #fff; cursor: zoom-in; }
+  figcaption { margin-top: 12px; font-size: 14px; color: var(--on-dark-soft); }
+  ol { border-top: 1px solid var(--line-dark); }
+  li { display: grid; gap: 12px; padding: 32px 0; border-bottom: 1px solid var(--line-dark); }
+  li b { font-weight: 500; color: var(--gold-light); }
+  @media (max-width: 900px) { .ph { grid-template-columns: 1fr; } figure { position: static; } }
+</style>

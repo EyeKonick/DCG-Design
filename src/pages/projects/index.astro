@@ -1,0 +1,44 @@
+---
+import Page from '../../layouts/Page.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects } from '../../lib/nav';
+const groups = ['All', ...new Set(projects.map((p) => p.group))];
+---
+<Page title="Selected Projects" description="Condominiums, residences and concepts by DCG Design Studio, Iloilo. Completed interiors and 3D visualizations, clearly labeled.">
+  <PageHead crumbs={[{ href: '/', label: 'Home' }, { label: 'Projects' }]} title="Selected <em>projects</em>" intro="Completed interiors are shown in photographs. Designs still on paper or under construction are marked as visualizations." />
+  <div class="wrap body">
+    <div class="filters" role="group" aria-label="Filter projects">
+      {groups.map((g, i) => <button type="button" data-filter={g} aria-pressed={i === 0 ? 'true' : 'false'}>{g}</button>)}
+    </div>
+    <p class="sr" role="status" data-count-status></p>
+    <ul class="grid">{projects.map((p) => <li data-group={p.group} data-reveal><ProjectCard project={p} level="h2" /></li>)}</ul>
+  </div>
+</Page>
+<script>
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const items = [...document.querySelectorAll<HTMLElement>('[data-group]')];
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const apply = () => {
+      items.forEach((li) => { li.hidden = b.dataset.filter !== 'All' && li.dataset.group !== b.dataset.filter; li.style.opacity = '1'; li.style.transform = 'none'; });
+      const n = items.filter((li) => !li.hidden).length;
+      document.querySelector('[data-count-status]')!.textContent = `${n} ${n === 1 ? 'project' : 'projects'} shown`;
+      ScrollTrigger.refresh();
+    };
+    const d = document as Document & { startViewTransition?: (f: () => void) => unknown };
+    if (d.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.startViewTransition(apply); else apply();
+  }));
+</script>
+<style>
+  .body { padding-bottom: var(--section); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px 30px; padding: 20px 0; margin-bottom: clamp(32px, 4vw, 56px); border-block: 1px solid var(--stone); }
+  .filters button { padding: 8px 0; background: none; border: 0; border-bottom: 1px solid transparent; color: var(--ink-soft); cursor: pointer; transition: color .3s, border-color .3s; }
+  .filters button:hover { color: var(--ink); }
+  .filters button[aria-pressed="true"] { color: var(--ink); border-color: var(--gold); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 6vw, 96px) clamp(24px, 3vw, 48px); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  li[hidden] { display: none; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+</style>

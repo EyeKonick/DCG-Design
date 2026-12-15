@@ -1,0 +1,69 @@
+[
+ {
+  "slug": "from-blueprint-to-reality", "title": "From Blueprint to Reality: How Your Dream Space Comes to Life", "topic": "Process", "author": "DCG Design Studio",
+  "photo": "scandinavian/dining", "alt": "3D visualization of a dining area with cane-backed chairs and a ribbon chandelier",
+  "summary": "What happens before a renovation begins, in three design phases.",
+  "intro": "Great interior design is much more than picking furniture and paint colors. It is a structured journey that turns a raw idea into a home you can live in.",
+  "blocks": [
+   {"p": "For one of our two-storey homes, we joined two styles. The kitchen is modern Scandinavian, with medium oak laminates, fluted textures and a quartz counter. The dining area pairs French modern lines with solihiya-inspired cane chairs. To bring a space like this to life, our team guides every project through three phases."},
+   {"h": "1. Schematic design: the vision and the flow", "p": "This is where ideas take shape. We study the floor plan, look at how you move through the space, and set the mood, colors and layout. It is the moment to make sure the kitchen island has enough clearance and the dining area feels open and balanced."},
+   {"h": "2. Design development: the look, feel and finishes", "p": "With the layout agreed, we move to the details that give a home its character: materials, textures, lighting and custom furniture. Photorealistic 3D renderings let you see your home before a single nail is hammered."},
+   {"photo": "studio/kitchen-drawings", "alt": "Kitchen elevation drawings with dimensions, laminate and quartz samples and a small rendering", "caption": "Kitchen elevations with dimensions and material notes"},
+   {"h": "3. Contract documentation and coordination: the technical plans", "p": "Good renderings need precise instructions. In this phase we prepare detailed drawings, millwork elevations, cabinet dimensions and material schedules. Contractors and fabricators use them to build every molding, fluted panel and hidden LED strip as designed."},
+   {"p": "A thorough design process helps you avoid costly changes on site, and it gives you peace of mind from concept to completion."}
+  ]
+ },
+ {
+  "slug": "the-signature-of-trust", "title": "The Signature of Trust: Why Your Designer Signs and Seals the Plans", "topic": "Professional practice", "author": "IDr. Danes C. Ganancial",
+  "photo": "studio/plans-roll", "alt": "Hand holding a thick roll of printed plans on a work table",
+  "summary": "A signature and seal are a pledge of safety, quality and accountability.",
+  "intro": "Behind every beautiful interior is a foundation of technical precision, safety codes and professional accountability.",
+  "blocks": [
+   {"p": "When an interior designer signs and seals plans and documents, it is far more than a formality. Under Republic Act No. 10350, the Philippine Interior Design Act of 2012, that signature stands for years of training, a professional license and the standards of the industry."},
+   {"h": "Legal compliance and accountability", "p": "Signed and sealed plans show that a licensed professional takes responsibility for the design documents, including how they address building codes, accessibility laws and safety rules."},
+   {"h": "Protection for the people who use the space", "p": "Interiors affect health, movement and well-being. A licensed professional plans the space, chooses materials and prepares technical layouts with hazards in mind."},
+   {"h": "Real expertise, not guesswork", "p": "The seal separates professional practice from guesswork. It tells you that a qualified specialist is looking after your vision and your investment."},
+   {"p": "At DCG Design Studio, every line we draw and every document we finish carries that commitment."}
+  ]
+ },
+ {
+  "slug": "reimagining-the-journey-upstairs", "title": "Reimagining the Journey Upstairs", "topic": "Design ideas", "author": "DCG Design Studio",
+  "photo": "anchored/staircase", "alt": "3D visualization of a staircase with lit wood treads rising above a dark kitchen",
+  "summary": "Why a staircase can be more than a way to get from one floor to the next.",
+  "intro": "Why should a staircase be only a way to get from point A to point B? Every move between floors can be part of the experience of a home.",
+  "blocks": [
+   {"p": "For The Anchored Horizon, we turned the staircase into a feature we call the Luminescent Ascent. The goal was to pair raw structure with complete safety, and to lift the open floor around it."},
+   {"h": "Warm against industrial", "p": "Wood treads and a matching handrail give a soft, natural touch against a sleek galvanized iron frame."},
+   {"h": "Keep the view open", "p": "Safety glass balustrades let light through and keep the sightline to the kitchen clear."},
+   {"h": "Light that follows you", "p": "Sensor lights switch on as you climb. They add a little drama at night, and they make the stairs safer in the dark."},
+   {"p": "Look closely and you will see the glow of the steps repeated in the kitchen island and pendant lights. A staircase does not have to be an afterthought. It can be living architecture."}
+  ],
+  "project": "the-anchored-horizon"
+ },
+ {
+  "slug": "what-is-a-concept-board", "title": "What Is a Concept Board?", "topic": "Process", "author": "DCG Design Studio",
+  "photo": "peachy/architectural-material-mood-board", "alt": "Material board with wood-grain cladding, stone, marble and peach finish samples",
+  "summary": "A mood map that keeps you and your designer looking at the same picture.",
+  "intro": "A concept board is a visual collage that captures the mood, style, color palette and overall feeling of a project. Think of it as a map for the creative journey.",
+  "blocks": [
+   {"h": "It gets everyone on the same page", "p": "A board helps you and your designer agree on a direction before anyone gets lost in the details."},
+   {"h": "It tells a story", "p": "Images, fabric swatches, paint colors and textures sit side by side, so you can see how they work together."},
+   {"h": "It makes the process more enjoyable", "p": "Boards spark ideas. They invite you to react, point and choose, which makes design a shared conversation."},
+   {"p": "Once the concept is agreed, the board grows into a material board with real samples. The one above was made for Life's a Peachy, where wood grain, stone and peach became the finished home."}
+  ],
+  "project": "life-s-a-peachy"
+ },
+ {
+  "slug": "the-hybrid-agile-office", "title": "The Hybrid-Agile Office: Rightsizing Meets Flexibility", "topic": "Workplace", "author": "IDr. Danes C. Ganancial",
+  "photo": "studio/sketch-meeting", "alt": "Watercolor perspective of a meeting room with orange chairs and hanging plants",
+  "summary": "Two ideas behind a BPO office proposal designed in 21 days.",
+  "intro": "In 21 days, I designed an interior proposal for a BPO office around two ideas that are shaping workplaces today: rightsizing and agile design.",
+  "blocks": [
+   {"h": "Rightsizing", "p": "A rightsized office is neither too large nor too small for the people in it and the work they do. It uses resources well, reduces cost and makes the day run more smoothly."},
+   {"h": "Agile design", "p": "Agile design is about flexibility. Teams change, tools change, and the space should be able to change with them, quickly and without starting over."},
+   {"photo": "studio/sketch-lobby", "alt": "Watercolor perspective of an office lobby with a living wall and timber slats", "caption": "Lobby with living walls, hand-drawn perspective"},
+   {"h": "Where they meet", "p": "Together, the two ideas make an office that is efficient, adaptable and good for the people inside it. In this proposal, that meant living walls for well-being, and isolation and meeting booths for focused work."},
+   {"p": "A workspace should do more than house employees. It should help them do their best work."}
+  ]
+ }
+]

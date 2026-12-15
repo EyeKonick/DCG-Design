@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '../lib/photos';
+import type { Article } from '../lib/nav';
+interface Props { article: Article; level?: 'h2' | 'h3' }
+const { article: a, level: H = 'h3' } = Astro.props;
+---
+<a class="card" href={`/insights/${a.slug}`} data-badge="Read">
+  <figure class="frame"><Image src={photo(a.photo)} alt={a.alt} widths={[500, 800, 1200]} sizes="(max-width: 900px) 100vw, 31vw" /></figure>
+  <H>{a.title}</H>
+  <p class="muted">{a.summary}</p>
+</a>
+<style>
+  .card { display: grid; gap: 12px; align-content: start; text-decoration: none; }
+  .frame { aspect-ratio: 3 / 2; margin-bottom: 8px; overflow: hidden; }
+  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .card:hover .frame :global(img), .card:focus-visible .frame :global(img) { transform: scale(1.04); }
+  h2, h3 { font-size: clamp(26px, 2vw, 32px); line-height: 1.15; text-wrap: balance; transition: color .3s; }
+  .card:hover :is(h2, h3) { color: #866531; }
+</style>

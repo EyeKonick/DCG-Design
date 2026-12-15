@@ -4,13 +4,12 @@ import logo from '../assets/logo/logo.jpeg';
 import c from '../data/content.json';
 const p = c.principal;
 ---
-<section class="section principal" id="about" aria-labelledby="pd-title">
+<section class="section principal" id="principal" aria-labelledby="pd-title">
   <div class="wrap grid">
     <figure class="plate" data-reveal>
       <Image src={logo} alt="DCG Design Studio logo" widths={[400, 800]} sizes="(max-width: 900px) 70vw, 30vw" />
     </figure>
     <div class="copy">
-      <p class="label" data-reveal>07 <b>/ Principal Designer</b></p>
       <h2 id="pd-title" data-split>{p.name}</h2>
       <p class="title" data-reveal>{p.title}</p>
       {p.body.map((x) => <p class="muted" data-reveal>{x}</p>)}

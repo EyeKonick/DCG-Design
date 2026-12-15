@@ -1,0 +1,19 @@
+---
+// Ivory page opening: path, big title, intro on the right.
+import Crumbs from './Crumbs.astro';
+interface Props { crumbs: { href?: string; label: string }[]; title: string; intro?: string }
+const { crumbs, title, intro } = Astro.props;
+---
+<header class="head-page wrap">
+  <Crumbs items={crumbs} />
+  <div class="row">
+    <h1 data-split set:html={title} />
+    {intro && <p class="lede" data-intro="2">{intro}</p>}
+  </div>
+</header>
+<style>
+  .head-page { padding-top: clamp(124px, 12vw, 176px); padding-bottom: clamp(48px, 6vw, 88px); display: grid; gap: clamp(28px, 3.4vw, 48px); }
+  .row { display: grid; grid-template-columns: 8fr 4fr; gap: clamp(24px, 4vw, 72px); align-items: end; }
+  h1 { font-size: clamp(44px, 6.2vw, 96px); max-width: 14ch; text-wrap: balance; }
+  @media (max-width: 900px) { .row { grid-template-columns: 1fr; } }
+</style>

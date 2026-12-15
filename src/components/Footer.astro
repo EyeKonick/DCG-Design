@@ -4,13 +4,13 @@ import { getSite } from '../lib/site';
 const site = await getSite();
 const tel = site.phone.replace(/[^+\d]/g, '');
 const columns = [
-  { title: 'Studio', links: [{ href: '#studio', label: 'About the Studio' }, { href: '#directory', label: 'Services' }, { href: '#projects', label: 'Selected Projects' }, { href: '#process', label: 'Our Process' }] },
+  { title: 'Studio', links: [{ href: '/about', label: 'About the Studio' }, { href: '/services', label: 'Services' }, { href: '/projects', label: 'Selected Projects' }, { href: '/process', label: 'Our Process' }, { href: '/insights', label: 'Insights' }, { href: '/contact', label: 'Start a Project' }] },
   { title: 'Contact', links: [{ href: site.messenger, label: 'Messenger' }, { href: `tel:${tel}`, label: site.phone }, { href: `mailto:${site.email}`, label: site.email }, { href: site.facebook, label: 'Facebook' }] },
   { title: 'Guides', links: [{ href: '/docs/DCG_Design_Studio_Service_Portfolio.pdf', label: 'Service Portfolio (PDF)' }, { href: '/docs/DCG_Design_Studio_Pricing_and_Service_Packages.pdf', label: 'Pricing & Service Packages (PDF)' }] },
 ];
 const year = new Date().getFullYear();
 ---
-<footer class="footer dark">
+<footer class="footer dark" data-nav-dark>
   <div class="wrap">
     <div class="top">
       <p class="line">Bespoke Interiors. Thoughtful Spaces. <em>Timeless Living.</em></p>
@@ -29,7 +29,7 @@ const year = new Date().getFullYear();
     <div class="bottom">
       <p>© {year} {site.name} · IDr. Danes C. Ganancial, PIID</p>
       <p>Iloilo · Bacolod · Cebu · Manila</p>
-      <a class="tlink" href="#top">Back to top ↑</a>
+      <a class="tlink" href="#top">Back to top</a>
     </div>
   </div>
 </footer>
@@ -64,7 +64,7 @@ const year = new Date().getFullYear();
   h2 { font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 16px; }
   ul { display: grid; gap: 10px; font-size: 15px; color: var(--on-dark-soft); }
   ul a { overflow-wrap: anywhere; }
-  .mark { display: flex; justify-content: space-between; margin: clamp(56px, 8vw, 110px) 0 0; overflow: hidden; white-space: nowrap; line-height: .85; padding-top: .06em; font-family: var(--serif); font-weight: 300; font-size: 100px; color: var(--ivory); }
+  .mark { display: flex; justify-content: space-between; margin: clamp(56px, 8vw, 110px) 0 0; overflow: hidden; white-space: nowrap; line-height: .85; padding: .06em 0 .24em; font-family: var(--serif); font-weight: 300; font-size: 100px; color: var(--ivory); }
   .mark span { display: inline-block; transition: translate 1s cubic-bezier(.16, 1, .3, 1), opacity .6s; transition-delay: calc(var(--i) * 40ms); }
   .mark.is-waiting span { translate: 0 100%; opacity: 0; }
   .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding: 28px 0 36px; margin-top: 24px; border-top: 1px solid var(--line-dark); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-soft); }

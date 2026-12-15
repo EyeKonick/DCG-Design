@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { getSite } from '../lib/site';
+import c from '../data/content.json';
+const site = await getSite();
+---
+<section class="band dark" data-nav-dark aria-labelledby="band-title">
+  <div class="wrap in">
+    <h2 id="band-title" data-split set:html={c.inquiry.title} />
+    <div class="side" data-reveal>
+      <p class="lede">{c.inquiry.text}</p>
+      <div class="actions">
+        <a class="btn btn-primary btn-sweep" href="/contact">Start a Project <Icon name="arrow" /></a>
+        {site.messenger && <a class="btn btn-ghost" href={site.messenger} target="_blank" rel="noopener">Message Us</a>}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .in { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 6vw, 96px); align-items: end; padding-block: clamp(88px, 10vw, 150px); }
+  h2 { font-size: clamp(42px, 5.4vw, 84px); max-width: 13ch; }
+  .side { display: grid; gap: 30px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  @media (max-width: 900px) { .in { grid-template-columns: 1fr; } .actions .btn { flex: 1 1 100%; } }
+</style>

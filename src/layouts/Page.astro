@@ -1,0 +1,21 @@
+---
+// Every page: head, header, main, closing contact band, footer, motion.
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import ContactBand from '../components/ContactBand.astro';
+import Footer from '../components/Footer.astro';
+interface Props { title?: string; description?: string; noindex?: boolean; band?: boolean }
+const { title, description, noindex, band = true } = Astro.props;
+---
+<BaseLayout title={title ? `${title} | DCG Design Studio` : undefined} description={description} noindex={noindex}>
+  <Header />
+  <main id="main">
+    <slot />
+    {band && <ContactBand />}
+  </main>
+  <Footer />
+</BaseLayout>
+<script>
+  import { initMotion } from '../motion/motion';
+  initMotion();
+</script>

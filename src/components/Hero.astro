@@ -2,13 +2,10 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { photo } from '../lib/photos';
-import { getSite, primaryContact } from '../lib/site';
 import c from '../data/content.json';
-const site = await getSite();
-const contact = primaryContact(site);
 const h = c.hero;
 ---
-<section class="hero dark" id="top" data-nav-dark aria-labelledby="hero-title">
+<section class="hero dark" data-nav-dark aria-labelledby="hero-title">
   <div class="media" aria-hidden="false">
     <div class="photo" data-parallax="8">
       <Image src={photo(h.photo)} alt={h.photoAlt} widths={[800, 1400, 2000, 2400]} sizes="(max-width: 900px) 100vw, 60vw" loading="eager" fetchpriority="high" data-intro-img="lamp" />
@@ -26,8 +23,8 @@ const h = c.hero;
       </h1>
       <p class="intro" data-intro="2">{h.intro}</p>
       <div class="actions" data-intro="3">
-        {contact && <a class="btn btn-primary btn-sweep" href={contact.href} target="_blank" rel="noopener">Start a Project <Icon name="arrow" /></a>}
-        <a class="btn btn-ghost" href="#projects">View Selected Projects</a>
+        <a class="btn btn-primary btn-sweep" href="/contact">Start a Project <Icon name="arrow" /></a>
+        <a class="btn btn-ghost" href="/projects">View Selected Projects</a>
       </div>
     </div>
   </div>
