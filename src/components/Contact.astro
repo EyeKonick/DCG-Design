@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import Crumbs from './Crumbs.astro';
+import InquiryForm from './InquiryForm.astro';
 import { getSite, primaryContact } from '../lib/site';
 import c from '../data/content.json';
 const site = await getSite();
@@ -14,18 +15,18 @@ const tel = site.phone.replace(/[^+\d]/g, '');
     <h1 id="contact-title" data-split set:html={q.title} />
     <p class="lede center" data-reveal>{q.text}</p>
     <div class="actions" data-reveal>
-      {contact && <a class="btn btn-primary btn-sweep" href={contact.href} target="_blank" rel="noopener">Message Us on Messenger <Icon name="arrow" /></a>}
-      {site.whatsapp && <a class="btn btn-ghost" href={site.whatsapp} target="_blank" rel="noopener">Request a Quotation on WhatsApp</a>}
+      <a class="btn btn-primary btn-sweep" href="#inquiry">Fill in the Inquiry Form <Icon name="arrow" /></a>
+      {contact && <a class="btn btn-ghost" href={contact.href} target="_blank" rel="noopener">Message Us on Messenger</a>}
     </div>
   </div>
+</section>
 
+<section class="section paper" id="inquiry" aria-labelledby="inq-title">
   <div class="wrap cols">
-    <div class="tell" data-reveal>
-      <h2 class="h">What to tell us</h2>
-      <ul>{q.fields.map((f) => <li>{f}</li>)}</ul>
-      <p class="muted small">We review your project information, clarify requirements where needed, and prepare a recommended service scope and proposal or quotation.</p>
-    </div>
-    <dl class="info" data-reveal>
+    <div class="side">
+      <h2 id="inq-title" data-split>Tell us about <em>your space</em></h2>
+      <p class="muted">We review your project information, clarify requirements where needed, and prepare a recommended service scope and proposal or quotation.</p>
+    <dl class="info">
       <div><dt>Phone &amp; WhatsApp</dt><dd><a class="tlink" href={`tel:${tel}`}>{site.phone}</a></dd></div>
       <div><dt>Email</dt><dd><a class="tlink" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
       <div><dt>Facebook</dt><dd><a class="tlink" href={site.facebook} target="_blank" rel="noopener">facebook.com/dcgdesignstudio</a></dd></div>
@@ -33,6 +34,8 @@ const tel = site.phone.replace(/[^+\d]/g, '');
       <div><dt>Studio hours</dt><dd>{q.hours}</dd></div>
       <div><dt>Service areas</dt><dd>{q.areas}</dd></div>
     </dl>
+    </div>
+    <InquiryForm />
   </div>
 </section>
 
@@ -42,17 +45,18 @@ const tel = site.phone.replace(/[^+\d]/g, '');
   h1 { font-size: clamp(42px, 5.6vw, 90px); max-width: 16ch; }
   .center { margin-inline: auto; }
   .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 8px; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); margin-top: clamp(72px, 9vw, 128px); padding-top: 48px; border-top: 1px solid var(--line-dark); text-align: left; }
-  .h { font-family: var(--serif); font-size: 30px; margin-bottom: 18px; }
-  .tell ul { display: grid; margin-bottom: 20px; }
-  .tell li { display: flex; gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--line-dark); }
-  .small { font-size: 15px; }
-  .info { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; margin: 0; align-content: start; }
+  .cols { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .side { display: grid; gap: 26px; }
+  .side .muted { max-width: 48ch; }
+  .info { padding-top: 30px; border-top: 1px solid var(--ink); display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; margin: 0; align-content: start; }
   .info div { display: grid; gap: 6px; }
-  dt { font-size: 11px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-light); }
+  dt { font-size: 14px; color: #866531; }
   dd { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
   @media (max-width: 900px) {
-    .cols, .info { grid-template-columns: 1fr; }
+    .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .side { display: contents; }
+    .info { order: 2; margin-top: 20px; }
     .actions .btn { flex: 1 1 100%; }
   }
+  @media (max-width: 480px) { .info { grid-template-columns: 1fr; gap: 18px; } }
 </style>

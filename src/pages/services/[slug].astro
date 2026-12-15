@@ -19,7 +19,7 @@ const project = projects.find((p) => p.slug === s.project)!;
       <h1 data-split>{s.name}</h1>
       <p class="line" data-intro="2">{s.line}</p>
       <p class="muted" data-intro="3">{s.desc}</p>
-      <div data-intro="4"><a class="btn btn-primary btn-sweep" href="/contact">Request a Quotation <Icon name="arrow" /></a></div>
+      <div data-intro="4"><a class="btn btn-primary btn-sweep" href={`/contact?service=${s.slug}#inquiry`}>Request a Quotation <Icon name="arrow" /></a></div>
     </div>
     <figure data-clip="up">
       <div class="frame"><Image src={photo(s.photo)} alt={s.alt} widths={[600, 1000, 1600]} sizes="(max-width: 900px) 100vw, 44vw" loading="eager" /></div>

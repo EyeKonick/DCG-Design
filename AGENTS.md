@@ -31,6 +31,6 @@ This is a **proposal demo**, not a launched site. Full rules: `D:\Claude HQ\crea
 - **No visible placeholders**, in text or in attributes: no `lorem`, `ipsum`, `placeholder`, `TBD`, `TODO`, `[Something]`, `example.com`, `href="#"` or empty `href`.
 - **Logo:** use the file as provided. Never recolor, redraw, crop, stretch or add effects.
 - **Photos:** use the client's own if they're usable, otherwise Unsplash stand-ins. Credit every photo in `src/assets/images/CREDITS.md`.
-- **Multi-page since Revision 1 (client request), responsive.** Pages are built from `src/data/services.json`, `projects.json` and `articles.json`; the menu from `src/lib/nav.ts`. It must look right at 375px and 1440px with no sideways scrolling. There are no working forms.
+- **Multi-page since Revision 1 (client request), responsive.** Pages are built from `src/data/services.json`, `projects.json` and `articles.json`; the menu from `src/lib/nav.ts`. It must look right at 375px and 1440px with no sideways scrolling. The only form is the mock inquiry form on `/contact`; it has no server and must never say an inquiry was sent.
 - **Never modify `_originals/`.**
 - **Keep it out of search engines:** leave `"launch": false` in `src/data/site.json`. That keeps the `noindex` meta and makes `robots.txt` block crawling (`src/pages/robots.txt.ts`). Only the seo-launch skill sets it to `true`, after the client says yes.

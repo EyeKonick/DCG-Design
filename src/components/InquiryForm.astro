@@ -1,0 +1,126 @@
+---
+// Mock-up inquiry form (no server yet). It writes the visitor's answers into one message,
+// shows it to them, and they send it themselves by WhatsApp, email or Messenger.
+import Icon from './Icon.astro';
+import { getSite } from '../lib/site';
+import { categories } from '../lib/nav';
+const site = await getSite();
+const types = ['Condominium unit', 'House or residence', 'Office', 'Commercial or retail', 'Hospitality', 'Event or exhibit', 'Other'];
+const times = ['As soon as possible', 'Within 3 months', 'In 3 to 6 months', 'After 6 months', 'Still exploring'];
+---
+<div class="box" data-inquiry data-wa={site.whatsapp} data-mail={site.email}>
+  <form method="dialog" novalidate aria-labelledby="inq-title">
+    <p class="note">Fields marked <b>*</b> are needed. The rest help us reply with a better answer.</p>
+    <div class="f"><label for="q-name">Your name <b>*</b></label><input id="q-name" name="Name" autocomplete="name" required data-msg="Please tell us your name." /></div>
+    <div class="f"><label for="q-contact">Mobile number or email <b>*</b></label><input id="q-contact" name="Contact" required data-msg="Please add a mobile number or email so we can reply." /></div>
+    <div class="f full"><label for="q-service">Preferred service <b>*</b></label>
+      <select id="q-service" name="Service" required data-msg="Please choose a service, or pick Not sure yet.">
+        <option value="">Choose a service</option>
+        <option>Not sure yet</option>
+        {categories.map((g) => <optgroup label={g.name}>{g.services.map((s) => <option value={s.name} data-slug={s.slug}>{s.name}</option>)}</optgroup>)}
+      </select></div>
+    <div class="f"><label for="q-type">Type of space</label><select id="q-type" name="Type of space"><option value="">Choose one</option>{types.map((t) => <option>{t}</option>)}</select></div>
+    <div class="f"><label for="q-loc">Project location</label><input id="q-loc" name="Location" autocomplete="address-level2" aria-describedby="h-loc" /><small id="h-loc">City or subdivision is enough</small></div>
+    <div class="f"><label for="q-area">Approximate floor area</label><input id="q-area" name="Floor area" aria-describedby="h-area" /><small id="h-area">In sq.m., if you know it</small></div>
+    <div class="f"><label for="q-time">Target timeline</label><select id="q-time" name="Timeline"><option value="">Choose one</option>{times.map((t) => <option>{t}</option>)}</select></div>
+    <div class="f full"><label for="q-budget">Indicative budget</label><input id="q-budget" name="Budget" aria-describedby="h-budget" /><small id="h-budget">A rough figure or range in pesos</small></div>
+    <div class="f full"><label for="q-about">About your space <b>*</b></label><textarea id="q-about" name="About the space" rows="5" required data-msg="Please describe your space in a sentence or two."></textarea></div>
+    <div class="full end">
+      <button class="btn btn-primary btn-sweep" type="submit">Review My Inquiry <Icon name="arrow" /></button>
+      <p class="note">You will see your message first. Nothing is sent until you choose how to send it.</p>
+    </div>
+  </form>
+
+  <div class="ready" hidden data-ready>
+    <h3 tabindex="-1">Your inquiry is ready to send</h3>
+    <p class="muted">Check the details, then choose how to send it to the studio.</p>
+    <pre data-message></pre>
+    <div class="send">
+      {site.whatsapp && <a class="btn btn-primary btn-sweep" data-send-wa href={site.whatsapp} target="_blank" rel="noopener">Send on WhatsApp <Icon name="arrow" /></a>}
+      <a class="btn btn-ghost" data-send-mail href={`mailto:${site.email}`}>Send by Email</a>
+      {site.messenger && <a class="btn btn-ghost" data-send-ms href={site.messenger} target="_blank" rel="noopener">Copy for Messenger</a>}
+    </div>
+    <p class="note" role="status" data-status></p>
+    <button class="back" type="button" data-back>Edit my answers</button>
+  </div>
+</div>
+
+<style>
+  .box { padding: clamp(24px, 3.4vw, 52px); background: var(--ivory); border: 1px solid var(--stone); }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; align-items: start; }
+  form > .note, .full { grid-column: 1 / -1; }
+  .note { font-size: 15px; color: var(--ink-soft); }
+  b { font-weight: 500; color: #866531; }
+  .f { display: grid; gap: 6px; min-width: 0; }
+  label { font-size: 15px; font-weight: 450; }
+  input, select, textarea { width: 100%; min-height: 50px; padding: 11px 14px; background: #fffdf9; color: var(--ink); border: 1px solid #8f8473; border-radius: 0; line-height: 1.5; transition: border-color .25s, box-shadow .25s; }
+  textarea { resize: vertical; }
+  select { appearance: none; padding-right: 40px; text-overflow: ellipsis; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23866531' stroke-width='1.3'%3E%3Cpath d='M2 4.5 6 8.5l4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 12px; }
+  :is(input, select, textarea):hover { border-color: var(--ink); }
+  :is(input, select, textarea):focus-visible { outline: none; border-color: #866531; box-shadow: 0 0 0 1px #866531; }
+  small { font-size: 14px; color: var(--ink-soft); }
+  .box :global(.err) { font-size: 14px; color: #9b2c1f; }
+  .box :global([aria-invalid="true"]) { border-color: #9b2c1f; }
+  .end { display: grid; justify-items: start; gap: 16px; }
+  .ready { display: grid; gap: 18px; }
+  .ready[hidden], form[hidden] { display: none; }
+  .ready h3 { font-size: clamp(30px, 2.8vw, 42px); outline: none; }
+  pre { margin: 0; padding: 22px 24px; background: var(--paper); font: inherit; font-size: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .send { display: flex; flex-wrap: wrap; gap: 12px; }
+  .back { justify-self: start; padding: 8px 0; background: none; border: 0; color: inherit; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 6px; cursor: pointer; transition: color .25s; }
+  .back:hover { color: #866531; }
+  @media (max-width: 640px) { form { grid-template-columns: 1fr; } .btn { width: 100%; justify-content: center; } }
+</style>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-inquiry]')!;
+  const form = box.querySelector('form')!;
+  const ready = box.querySelector<HTMLElement>('[data-ready]')!;
+  const status = box.querySelector<HTMLElement>('[data-status]')!;
+  type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+  const fields = [...form.querySelectorAll<Field>('[name]')];
+  let message = '';
+
+  // Coming from a service page: that service is already chosen.
+  const slug = new URLSearchParams(location.search).get('service');
+  const opt = slug && form.querySelector<HTMLOptionElement>(`option[data-slug="${CSS.escape(slug)}"]`);
+  if (opt) opt.selected = true;
+
+  const check = (el: Field) => {
+    const bad = el.required && !el.value.trim();
+    const id = `${el.id}-err`;
+    let err = document.getElementById(id);
+    if (bad && !err) {
+      err = Object.assign(document.createElement('span'), { id, className: 'err', textContent: el.dataset.msg });
+      el.after(err);
+      el.setAttribute('aria-describedby', id);
+    } else if (!bad && err) { err.remove(); el.removeAttribute('aria-describedby'); }
+    if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    return !bad;
+  };
+  fields.forEach((el) => el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid')) check(el); }));
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const wrong = fields.filter((el) => !check(el));
+    if (wrong.length) { wrong[0].focus(); return; }
+    message = ['Hello DCG Design Studio, I would like to inquire about a project.', '', ...fields.filter((el) => el.value.trim()).map((el) => `${el.name}: ${el.value.trim()}`)].join('\n');
+    ready.querySelector('[data-message]')!.textContent = message;
+    const wa = ready.querySelector<HTMLAnchorElement>('[data-send-wa]');
+    if (wa) wa.href = `${box.dataset.wa}?text=${encodeURIComponent(message)}`;
+    ready.querySelector<HTMLAnchorElement>('[data-send-mail]')!.href = `mailto:${box.dataset.mail}?subject=${encodeURIComponent('Project inquiry')}&body=${encodeURIComponent(message.replace(/\n/g, '\r\n'))}`;
+    status.textContent = '';
+    form.hidden = true; ready.hidden = false;
+    ready.querySelector('h3')!.focus({ preventScroll: true });
+    box.scrollIntoView({ block: 'start' });
+  });
+
+  // Messenger cannot receive a ready-made text, so copy it first and let the visitor paste it.
+  ready.querySelector('[data-send-ms]')?.addEventListener('click', () => {
+    navigator.clipboard?.writeText(message).then(
+      () => { status.textContent = 'Message copied. Paste it into the Messenger chat.'; },
+      () => { status.textContent = 'Please copy the message above and paste it into the Messenger chat.'; },
+    );
+  });
+  ready.querySelector('[data-back]')!.addEventListener('click', () => { ready.hidden = true; form.hidden = false; fields[0].focus(); });
+</script>

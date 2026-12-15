@@ -206,15 +206,6 @@
   "inquiry": {
     "title": "Let's create a space that is <em>distinctively</em> yours.",
     "text": "Every project begins with a conversation. Tell us about your space, your requirements, preferred design direction, and estimated budget.",
-    "fields": [
-      "Your name and mobile or email",
-      "Preferred service",
-      "Project location and type",
-      "Approximate floor area (optional)",
-      "Target timeline",
-      "Indicative budget",
-      "A short description of your space"
-    ],
     "hours": "Monday – Saturday · 9:00 AM – 5:00 PM PHT",
     "areas": "Iloilo City · Oton · Bacolod City · Cebu City · Metro Manila"
   },
